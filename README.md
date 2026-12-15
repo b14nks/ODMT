@@ -1,0 +1,42 @@
+# ODMT
+
+An offline Android mileage log for business drives. Tap **Start trip** before leaving, wait for a GPS fix and tap **Stop trip** when parked. Review the mileage and add a client, route and business purpose before saving.
+
+<img src="ODMT-icon.png" width="520" alt="ODMT launcher icon with a road inside an odometer ring">
+
+## Install
+
+Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/releases). ODMT targets Android 15 and supports Android 8 or later with a current Android WebView. The package is `local.odmt.trips`.
+
+Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
+
+## KRNL widget
+
+Install ODMT 1.3 and [KRNL](https://github.com/b14nks/KRNL) 1.15 or newer in the same Android profile. In KRNL, open **Settings → App connections → ODMT**, enable **Trip widget** and approve the Android widget prompt if shown.
+
+The widget follows KRNL’s theme. It shows saved mileage for the month when idle and distance and GPS status while tracking. After stopping, tap **Review trip** to save or discard the draft. Removing the widget leaves an active trip running.
+
+<img src="ODMT-EVA.png" width="700" alt="Simulated KRNL home screens showing ODMT idle and tracking below the Zero Hour clock and alarm">
+
+*EVA-UI preview with simulated widgets and example data. Live widget behavior and GPS accuracy still need physical-device testing.*
+
+## Privacy and backups
+
+ODMT requests no internet or always-on location permission and requires no account or Google Play Services. It calculates distance on the phone without saving GPS coordinates. It keeps a local trip draft, saved entries and settings. Entered place names and client information are part of the log.
+
+Use **Export CSV** for the filtered trip list or **Backup & restore** for a full JSON copy of saved trips. These files are unencrypted. Store them privately and back up before uninstalling or clearing app data.
+
+## Build on Windows
+
+Run PowerShell 7 on Windows. Place these dependencies under the ignored `.tools` folder in the repository root.
+
+| Path | Dependency |
+| --- | --- |
+| `.tools/jdk17/bin/java.exe` | JDK 17, including the compiler and signing tools |
+| `.tools/android-15/` | Android SDK Build Tools 35.0.0 for Windows |
+| `.tools/android-35/android.jar` | Android SDK Platform 35 |
+| `.tools/json.jar` | [org.json 20240303](https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar) for JVM tests |
+
+Run `./build.ps1` from the project root. It runs the mileage and widget-total tests, builds the APK, signs it and verifies the signature. The first build creates a local key and a Windows user-protected password file. Keep both private. A self-signed build cannot update an installation signed by a different key.
+
+For the optional theme preview test, install Node.js and Chrome or Edge on Windows, run `npm install --no-save --package-lock=false playwright-core@1.66.0`, then run `node tests/preview.cjs`. This regenerates the app and icon previews.

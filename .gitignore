@@ -1,0 +1,15 @@
+/build/
+/.tools/
+/node_modules/
+*.dpapi
+*.keystore
+*.pem
+*.key
+.env*
+local.properties
+*.csv
+ODMT-*.json
+*.jks
+*.p12
+*.apk
+*.idsig

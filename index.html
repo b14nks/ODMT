@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODMT · Business mileage</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f3c;--muted:#586d77;--line:#dce2e2;--accent:#ff703d}
+body{margin:0;background:#f6f7f5;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:var(--ink);color:white}
+nav,main,footer{width:min(1100px,92%);margin:auto}
+nav,.row,.actions,button,.brand,.period,.search{display:flex;align-items:center;gap:10px}
+nav,.row,footer{justify-content:space-between}
+nav{height:74px}.brand{font-weight:750;letter-spacing:-1px;font-size:24px}.brand svg{width:37px;height:37px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:9px;padding:10px 14px;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:600;justify-content:center;transition:.15s}
+button:hover{background:#eef2f1;border-color:#adbcbe}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+svg{width:19px;height:19px;flex:none;vertical-align:middle}
+nav button{background:transparent;border-color:#ffffff50}
+nav button:hover{background:#ffffff18}
+.primary{background:var(--accent);border-color:transparent;color:#162832;font-weight:700;padding:12px 20px}
+.primary:hover{background:#ff885b;border-color:transparent}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.6px}
+.top{margin:35px 0 21px}
+.period{gap:0;border-radius:10px;border:1px solid var(--line);background:white;overflow:hidden}
+.period button,.period select,.plain{border:0;background:transparent}
+.period button{padding:11px}.period select{font-weight:600;font-size:14px;padding:10px 3px;text-align:center;cursor:pointer}
+.period button:hover,.plain:hover{background:#172f3c0c}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#ffedd8;border-radius:19px;padding:31px 38px;border:1px solid #172f3c0d}
+.scene{position:absolute;right:0;bottom:0;height:100%;width:70%;z-index:-1}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffedd8 30%,transparent 56%);z-index:0;pointer-events:none}
+.stats{position:relative}.label{font-size:12px;font-weight:750;letter-spacing:1.65px;text-transform:uppercase}
+.big{font-size:clamp(43px,6vw,68px);font-weight:700;letter-spacing:-3px;line-height:1.25;margin:5px 0 18px}
+.big small{font-size:23px;letter-spacing:-.5px;font-weight:500}
+.metrics{display:flex;gap:24px;font-size:14px}.metrics span+span{border-left:1px solid #172f3c42;padding-left:24px}
+.metrics b{font-size:20px;margin-right:4px}
+.panel{margin-top:24px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 7px #172f3c04;overflow:hidden}
+.toolbar{padding:21px 25px;flex-wrap:wrap}
+.search{border:1px solid var(--line);padding-left:12px;border-radius:9px;color:var(--muted);font-size:14px}
+.search input{border:none;padding:10px 8px 10px 0;width:185px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:16% 34% 26% 14% 10%;align-items:center;padding:17px 25px;border-top:1px solid #e9edec}
+.head{background:#f8f9f8;color:var(--muted);font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;padding-block:12px}
+.grid>span{overflow-wrap:anywhere;padding-right:12px}.grid>span:nth-child(4){text-align:right}
+.grid .actions{justify-content:end;gap:2px}.plain{padding:8px}
+.sub,footer,p{font-size:14px;color:var(--muted)}.sub{display:block;margin-top:3px;font-size:13px}
+.empty{text-align:center;padding:38px 15px 45px;border-top:1px solid var(--line)}
+.empty>svg{color:#b4451b;background:#fff0e6;border-radius:50%;padding:15px;width:60px;height:60px;margin-bottom:12px}
+.empty p{margin:6px 0 15px}.empty button{margin:auto}
+footer{display:flex;align-items:center;margin:18px auto 35px;font-size:13px;gap:10px}
+footer button{font-size:13px;text-decoration:underline}
+dialog{border:none;border-radius:18px;width:min(515px,94vw);padding:25px;color:inherit;box-shadow:0 20px 80px #10283333}
+dialog::backdrop{background:#10283382}
+form,.fields{display:grid;gap:16px}label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}label input,label select{width:100%;font-weight:400;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:8px}.check input{width:18px;height:18px;accent-color:var(--ink)}
+.end{justify-content:flex-end;flex-wrap:wrap}.danger{color:#af3220;margin-right:auto}
+[hidden]{display:none!important}#warning{background:#ffe5db;color:#8c2917;padding:12px}
+@media(max-width:760px){
+nav{height:62px}.brand{font-size:21px}nav button{padding:8px}
+.top>.actions{display:contents}.top{flex-wrap:wrap;margin:20px 0 15px}h1{font-size:25px}.period{order:3;width:100%;justify-content:space-between}.period select{flex:1}
+.hero{padding:20px}.scene{width:82%;height:76%;right:-15%}.hero:before{background:linear-gradient(90deg,#ffedd8 32%,transparent 74%)}.metrics{gap:10px;font-size:12px}.metrics span+span{padding-left:10px}.metrics b{font-size:16px}.big{margin-bottom:10px}
+.toolbar{padding:16px}.toolbar .actions,.search{width:100%}.search input{width:100%}.toolbar button{white-space:nowrap;padding:10px}
+.head{display:none}.grid:not(.head){grid-template-columns:1fr auto;gap:7px;padding:15px 16px;font-size:14px}.grid>span{padding:0}.grid>span:nth-child(4){grid-area:1/2}.grid>span:nth-child(2){grid-column:1/-1}.grid>span:nth-child(3){font-size:13px;color:var(--muted)}footer{align-items:start;flex-direction:column}dialog{padding:18px}.primary{padding:11px 14px}
+}
+@media(max-width:490px){.scene{height:60%;right:0;width:100%}.hero{padding-bottom:90px}.hero:before{background:linear-gradient(#ffedd8 40%,transparent 75%),linear-gradient(90deg,#ffedd8,transparent 26%)}.toolbar .actions{gap:6px}.search{gap:5px;padding-left:7px}.search input{font-size:13px}.two{gap:8px}label input,label select{padding:10px 6px}}
+#gps{background:var(--ink);color:white;padding:19px 22px;border-radius:16px;margin-bottom:18px;flex-wrap:wrap}
+#gps p{color:#d0dfe4;margin-top:3px;font-size:13px}
+#gps strong{font-size:20px;letter-spacing:-.5px}
+#gps .actions{flex-wrap:wrap}
+#discard{color:white;border-color:#82949c;background:none}
+#gps[data-state=active] strong:before{content:"";display:inline-block;width:10px;height:10px;background:#65e2ad;border-radius:50%;margin-right:9px}
+@media(max-width:550px){#gps{padding:16px}#gps .actions{width:100%}#track{flex:1}.top h1{font-size:22px}nav button{font-size:12px}#gps p{margin-bottom:3px}}
+[data-theme="Paper"]{--bg:#f6f5ed;--panel:#eeeee4;--fg:#20221e;--muted:#5b5e54;--accent:#595e53;--secondary:#20221e;--line:#b9bbb0;--radius:3px;color-scheme:light}
+[data-theme="Nothing"]{--bg:#101010;--panel:#212121;--fg:#f6f6f6;--muted:#bcbcbc;--accent:#ff493e;--secondary:#f6f6f6;--line:#494949;--radius:24px;color-scheme:dark}
+[data-theme="EVA-UI"]{--bg:#090c0d;--panel:#141919;--fg:#ffefcf;--muted:#a2aaa1;--accent:#ff702e;--secondary:#78ffce;--line:#283535;--radius:0px;color-scheme:dark}
+[data-theme="Frost"]{--bg:#f0faff;--panel:#dbeef7;--fg:#153245;--muted:#41647b;--accent:#125d88;--secondary:#006570;--line:#c2d0d8;--radius:12px;color-scheme:light}
+[data-theme="Phosphor"]{--bg:#050a06;--panel:#0b2113;--fg:#b6ffca;--muted:#75cd94;--accent:#39ff70;--secondary:#9effb8;--line:#176b35;--radius:1px;color-scheme:dark}
+[data-theme="Amber"]{--bg:#140d06;--panel:#2b1a0c;--fg:#ffe8bb;--muted:#d3a469;--accent:#ffb337;--secondary:#ffd583;--line:#453b2c;--radius:4px;color-scheme:dark}
+[data-theme="Blueprint"]{--bg:#082b59;--panel:#103969;--fg:#f0faff;--muted:#a3cae9;--accent:#82d9ff;--secondary:#f0faff;--line:#1769aa;--radius:0px;color-scheme:dark}
+[data-theme="Sakura"]{--bg:#fff4f4;--panel:#f8e3e8;--fg:#4d2038;--muted:#845168;--accent:#9b345a;--secondary:#703556;--line:#dac7cd;--radius:19px;color-scheme:light}
+[data-theme="Midnight"]{--bg:#101022;--panel:#252544;--fg:#e8e6ff;--muted:#b5b0d6;--accent:#ac9cff;--secondary:#cec8ff;--line:#3d3d50;--radius:16px;color-scheme:dark}
+[data-theme="Monochrome"]{--bg:#000000;--panel:#191919;--fg:#ffffff;--muted:#bcbcbc;--accent:#ffffff;--secondary:#dcdcdc;--line:#363636;--radius:6px;color-scheme:dark}
+[data-theme="Solaris"]{--bg:#fff1cf;--panel:#f5e2b3;--fg:#402717;--muted:#755039;--accent:#a93e0b;--secondary:#805100;--line:#d7c7a8;--radius:10px;color-scheme:light}
+[data-theme="Industrial"]{--bg:#161616;--panel:#303030;--fg:#eeeeee;--muted:#bbbbbb;--accent:#ffd400;--secondary:#eeeeee;--line:#434343;--radius:0px;color-scheme:dark}
+[data-theme="Ocean"]{--bg:#051c29;--panel:#0b3243;--fg:#dbfff7;--muted:#95c8cc;--accent:#48ddd8;--secondary:#9af4cb;--line:#324c54;--radius:20px;color-scheme:dark}
+[data-theme="Bonsai"]{--bg:#ecf0dd;--panel:#dfe8d2;--fg:#1a392d;--muted:#49614e;--accent:#336147;--secondary:#284d40;--line:#c0cab8;--radius:9px;color-scheme:light}
+[data-theme="Vapor"]{--bg:#190c32;--panel:#30194e;--fg:#fff1ff;--muted:#d7b3ee;--accent:#ff61ca;--secondary:#57f4ff;--line:#493c5d;--radius:7px;color-scheme:dark}
+[data-theme="Oxide"]{--bg:#241913;--panel:#3b2921;--fg:#f4dec0;--muted:#d3b292;--accent:#ef905d;--secondary:#e5c498;--line:#504237;--radius:2px;color-scheme:dark}
+[data-theme="EVA-UI Modern"]{--bg:#09090b;--panel:#18181b;--fg:#fafafa;--muted:#9f9fa9;--accent:#d5b465;--secondary:#8f9bdc;--line:#27272a;--radius:0px;--alert:#e8441f;color-scheme:dark}
+[data-theme="EVA-UI Mono"]{--bg:#0a0a0a;--panel:#171717;--fg:#ffffff;--muted:#a1a1a1;--accent:#e9e9e9;--secondary:#b4b4b4;--line:#262626;--radius:0px;--alert:#fff;color-scheme:dark}
+[data-theme="Gameboy"]{--bg:#9bbc0f;--panel:#8bac0f;--fg:#0f380f;--muted:#306230;--accent:#0f380f;--secondary:#306230;--line:#8bac0f;--radius:0px;color-scheme:light}
+[data-theme]{--ink:var(--fg);background:var(--bg);color:var(--fg)}
+[data-theme] :is(header,.hero,.panel,dialog,:where(#gps),.head,.period,button){background:var(--panel);color:var(--fg);border-color:var(--line)}
+[data-theme] #gps{background:var(--panel);color:var(--fg);border-radius:var(--radius)}
+[data-theme] :is(.hero,.panel,dialog,button,.period,.search,input,select){border-radius:var(--radius)}
+[data-theme] :is(input,select,.search,.head){background:var(--bg);color:var(--fg)}
+[data-theme] :is(.grid,.empty,header,#gps,.metrics span+span){border-color:var(--line)}
+[data-theme] header{border-bottom:1px solid var(--line)}
+[data-theme] #gps{border:1px solid var(--line)}
+[data-theme] :is(.head,#gps p,.search,.sub,footer,p){color:var(--muted)}
+[data-theme] :is(.primary,.empty>svg,button:hover){background:var(--accent);color:var(--bg);border-color:var(--accent)}
+[data-theme] :is(.danger,.big,#live,.brand){color:var(--accent)}
+[data-theme] .label,[data-theme] .metrics b{color:var(--secondary)}
+[data-theme] .hero:before{display:none}
+[data-theme] .scene{height:100%;width:57%;right:0;color:var(--secondary);opacity:.75}
+[data-theme] .scene>*{display:none}
+[data-theme] .scene .themedArt{display:block}
+[data-theme] #discard{color:var(--fg);background:var(--bg);border-color:var(--line)}
+[data-theme] .check input{accent-color:var(--accent)}
+[data-theme] #gps[data-state=active] strong:before{background:var(--secondary)}
+[data-theme] :focus-visible{outline:2px solid var(--secondary);outline-offset:1px}
+[data-theme] .big{font:700 clamp(42px,6vw,68px)/1.25 monospace;letter-spacing:-.055em}
+:is([data-theme=Sakura],[data-theme=Bonsai],[data-theme=Oxide]) .big{font-family:Georgia,serif}
+:is([data-theme=Frost],[data-theme=Monochrome],[data-theme=Industrial],[data-theme=Solaris]) .big{font-family:system-ui}
+[data-theme=Nothing] .big{background:radial-gradient(circle,var(--fg) 54%,transparent 56%) 0 0/4px 4px;background-clip:text;color:transparent}
+[data-theme=Blueprint] .big{color:transparent;-webkit-text-stroke:1.2px var(--fg)}
+[data-theme^="EVA-UI"] .label{display:inline-block;padding:3px 7px;background:var(--accent);color:var(--bg);font:700 12px monospace}
+[data-theme^="EVA-UI"] :is(h1,h2,.brand,.head){font-family:monospace;text-transform:uppercase}
+[data-theme=Phosphor] .big,[data-theme=Amber] .big{text-shadow:0 0 16px var(--line)}
+#themeOpen{padding:9px}
+nav .actions{gap:6px}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#choices button{justify-content:start;padding:11px 7px;font-size:13px;gap:6px;background:var(--bg);color:var(--fg);border-color:var(--line);border-radius:var(--radius)}
+#choices button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px}
+#choices i{flex:none;width:13px;height:13px;background:var(--accent);box-shadow:4px 3px var(--secondary);margin-right:4px}
+#appearance{padding:16px}
+#appearance .row{margin-bottom:12px}
+@media(max-width:650px){[data-theme] .hero{padding:20px 16px 58px}[data-theme] .scene{height:62px;width:100%;bottom:0}[data-theme] .big{font-size:clamp(31px,9vw,44px)}.brand{gap:6px;font-size:18px}.brand svg{width:32px;height:32px}#backup{font-size:0;gap:0;padding:9px}}
+@media(max-width:380px){#choices button{font-size:11px}#appearance{padding:11px}.top h1{font-size:19px}}
+body[data-theme] button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+body[data-theme] :is(input,select,.search,.head){border-color:var(--line)}
+body[data-theme] .period button,body[data-theme] button.plain{background:transparent;color:var(--fg);border-radius:var(--radius)}
+body[data-theme] button.danger{color:var(--accent)}
+.toolbar .actions,.toolbar .search{min-width:0}
+.toolbar .search{flex:1}
+#csv{flex:none}
+@media(max-width:650px){[data-theme] .themedArt circle{transform:translate(468px,80px) scale(.58,1) translate(-468px,-80px)}}
+</style>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and restore" title="Backup and restore" data-icon="folder">Backup & restore</button></div></nav></header>
+<dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><div id="choices"></div></dialog><main>
+<p id="warning" hidden></p>
+<div class="row top"><h1>Business mileage</h1><div class="actions"><div class="period"><button id="prev" aria-label="Previous month" data-icon="left"></button><select id="period" aria-label="Reporting period"></select><button id="next" aria-label="Next month" data-icon="right"></button></div><button class="primary" id="add" data-icon="plus">Log trip</button></div></div>
+<section id="gps" class="row" hidden>
+<div><strong id="live"></strong><p id="signal"></p></div>
+<div class="actions"><button id="discard" hidden>Discard</button><button class="primary" id="track"></button></div>
+</section>
+<section class="hero">
+<svg class="scene" viewBox="0 0 760 232" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffedd8"/><stop offset="1" stop-color="#ffbd88"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff723c"/><stop offset="1" stop-color="#ffb04e"/></linearGradient>
+<path id="fir" d="M0 0 -6 16 -3 15 -10 29 -5 27 -14 43 -2 41 -2 48 2 48 2 41 14 43 5 27 10 29 3 15 6 16Z"/>
+<g id="grove"><use href="#fir"/><use href="#fir" transform="translate(18 10) scale(.84)"/><use href="#fir" transform="translate(32 -12) scale(1.3)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H760V232H0Z"/>
+<circle cx="490" cy="89" r="58" fill="url(#sun)"/>
+<path fill="#fff4df" d="M185 63Q210 57 240 57Q263 36 290 55Q320 53 328 60L385 63ZM525 48Q550 42 571 43Q590 26 615 42L675 48Z"/>
+<path d="M329 32q6 -2 11 4 2 -7 10 -8M360 48q4 -2 8 2 2 -5 8 -6M303 43q5 -2 9 3 1 -5 7 -6" fill="none" stroke="#354756" stroke-width="2"/>
+<path fill="#efa179" d="M0 130 142 75 220 118 309 77 361 106 414 82 514 131 614 68 760 126V232H0Z"/>
+<path fill="#ce7960" d="M0 119 123 102 195 118 267 86 386 137 451 109 512 137 655 58 678 70 760 28V232H0Z"/>
+<path fill="#6b7776" d="M0 122 160 78 214 110 275 131 348 110 468 151 555 122 586 123 697 80 760 103V232H0Z"/>
+<path fill="#365661" d="M0 156 170 112 305 140 380 130 460 156 613 130 690 109 760 70V232H0Z"/>
+<g fill="#365661"><use href="#grove" transform="translate(305 119) scale(.5)"/><use href="#grove" transform="translate(614 103) scale(.6)"/><use href="#grove" transform="translate(663 73) scale(.88)"/></g>
+<path fill="#e39556" d="M0 153Q299 135 455 151T760 107V232H0Z"/>
+<path fill="#f7b965" d="M0 152Q325 175 454 152L600 232H0Z"/>
+<path fill="#ffdfad" d="M433 147C657 162 185 167 544 232H338C129 161 627 165 433 147"/>
+<path fill="#293f4d" d="M433 147C638 163 165 167 519 232H358C137 164 626 165 433 147"/>
+<path d="M455 150C573 165 157 169 440 235" fill="none" stroke="#ffd58d" stroke-width="3" stroke-dasharray="8 10 13 12 18 13 26 15 37 20"/>
+<g fill="#193946"><path d="M0 156Q196 125 319 192L230 232H0ZM458 184Q561 171 630 146T760 118V232H601Z"/>
+<use href="#grove" transform="translate(193 65) scale(2)"/><use href="#grove" transform="translate(267 132) scale(.9)"/>
+<use href="#grove" transform="translate(572 127) scale(.75)"/><use href="#grove" transform="translate(635 95) scale(1.3)"/><use href="#grove" transform="translate(689 49) scale(2)"/></g>
+<path fill="#102c39" d="M518 195Q629 193 760 133V232H627Z"/><g fill="#102c39"><use href="#grove" transform="translate(705 95) scale(1.6)"/></g>
+<g class="themedArt" display="none" fill="none" stroke="currentColor" stroke-width="4"><path d="M0 188L120 92L178 143L306 36L447 164L534 88L588 129L689 46L765 115M0 220L110 151L164 192L271 126L344 165L405 141M487 190L601 140L669 174L760 128"/><circle cx="468" cy="80" r="39" fill="var(--accent)" stroke="none"/><path d="M115 232L415 165H460L690 232M422 171L410 178M395 187L369 202M350 214L320 232" stroke="var(--accent)" stroke-width="7"/></g></svg>
+<div class="stats"><div class="label">Total business miles</div><div class="big"><span id="miles">0.0</span> <small>mi</small></div><div class="metrics"><span id="trips"></span><span id="days"></span></div></div>
+</section>
+<section class="panel"><div class="row toolbar"><h2>Trip log</h2><div class="actions"><div class="search" data-icon="search"><input id="query" type="search" placeholder="Search trips" aria-label="Search trips"></div><button id="csv" data-icon="download">Export CSV</button></div></div>
+<div class="grid head"><span>Date</span><span>Route</span><span>Business purpose</span><span>Miles</span></div>
+<div id="log"></div></section>
+<footer><span id="storage">Saved in this browser on this device. Back up regularly.</span><button class="plain" id="all">View all trips</button></footer>
+</main>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="title">Log trip</h2><button class="plain" type="button" aria-label="Close" data-close data-icon="close"></button></div>
+<div class="two"><label>Date<input id="date" required type="date" min="1900-01-01" max="9999-12-31"></label><label>Client (optional)<input id="client" list="clients" placeholder="Client name" maxlength="160"></label></div>
+<div class="two"><label>From<input required id="origin" list="places" placeholder="Office" maxlength="250"></label><label>To<input required id="dest" list="places" placeholder="Client site" maxlength="250"></label></div>
+<datalist id="clients"></datalist><datalist id="places"></datalist><datalist id="purposes"></datalist>
+<label>Business purpose<input id="purpose" required list="purposes" placeholder="e.g. Project kickoff meeting" maxlength="300"></label>
+<label>Distance entry<select id="mode"><option value="manual">One-way miles</option><option value="total">Total trip miles</option><option value="odo">Odometer readings</option></select></label>
+<div id="manual" class="fields"><label><span id="distanceLabel">Distance (mi)</span><input id="distance" type="number" step=".01" min=".01" max="999999" inputmode="decimal" placeholder="0.0"></label></div>
+<div id="odo" class="two" hidden><label>Start (mi)<input id="start" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label><label>End (mi)<input id="finish" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label></div>
+<label class="check"><input id="round" type="checkbox">Round trip</label>
+<p id="calc" aria-live="polite"></p>
+<div class="actions end"><button class="danger plain" type="button" id="remove">Delete</button><button type="button" data-close>Cancel</button><button class="primary">Save trip</button></div>
+</form></dialog>
+<dialog id="back"><div class="fields"><div class="row"><h2>Backup & restore</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
+<p>Save all trips before clearing data, uninstalling, or changing devices. Keep this unencrypted file in a private folder.</p><button id="save" class="primary" data-icon="download">Download backup</button>
+<label>Restore an ODMT backup<input type="file" id="file" accept=".json"></label><p>Restoring adds missing trips and keeps existing records with the same ID.</p></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const paths={plus:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5 5 19',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',folder:'M2 7V5q0-1 2-1h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V7ZM3 10h18',download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4',copy:'M9 9H21V21H9ZM5 15H3V3H15V5',route:'M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10'}
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+const key='odmt.v1', fields=['date','client','origin','dest','purpose','mode','distance','start','finish']
+const today=()=>{let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const month=()=>today().slice(0,7)
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2})
+const cents=n=>Math.round(Number(n)*100)
+function miles(t){return (t.mode==='odo'?cents(t.finish)-cents(t.start):cents(t.distance)*(t.round&&t.mode==='manual'?2:1))/100}
+function valid(t){
+ const num=(s,max)=>s!==''&&Number(s)>=0&&Number(s)<=max&&cents(s)/100===Number(s)
+ return t&&typeof t.id==='string'&&t.id.length>0&&fields.every(k=>typeof t[k]==='string')&&typeof t.round==='boolean'&&
+ /^\d{4}-\d\d-\d\d$/.test(t.date)&&t.date>='1900-01-01'&&isFinite(Date.parse(t.date))&&new Date(t.date).toISOString().startsWith(t.date)&&
+ t.origin.trim()&&t.dest.trim()&&t.purpose.trim()&&miles(t)>0&&(['manual','total'].includes(t.mode)?num(t.distance,999999):t.mode==='odo'&&num(t.start,9999999)&&num(t.finish,9999999))
+}
+function parse(raw){
+ let list=JSON.parse(raw)
+ if(!Array.isArray(list)||!list.every(valid)||new Set(list.map(t=>t.id)).size!==list.length)throw Error()
+ return list
+}
+function selectTrips(list,p,q){
+ return list.filter(t=>t.date.startsWith(p)&&[t.origin,t.dest,t.client,t.purpose,t.date].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date))
+}
+function report(rows){
+ const cell=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
+ return [['Date','Client','From','To','Business purpose','Round trip','Start odometer (mi)','End odometer (mi)','Business miles'],...rows.map(t=>[t.date,t.client,t.origin,t.dest,t.purpose,t.round?'Yes':'No',t.start,t.finish,miles(t)])].map(row=>row.map(cell).join(',')).join('\r\n')
+}
+let data=[],raw=null,period=month(),editing=null,visible=[]
+const phone=window.Phone
+const themeNames=["Paper","Nothing","EVA-UI","Frost","Phosphor","Amber","Blueprint","Sakura","Midnight","Monochrome","Solaris","Industrial","Ocean","Bonsai","Vapor","Oxide","EVA-UI Modern","EVA-UI Mono","Gameboy"]
+function chooseTheme(name,persist){
+ if(!themeNames.includes(name)&&name!=='Classic')name='EVA-UI'
+ if(name==='Classic')delete document.body.dataset.theme
+ else document.body.dataset.theme=name
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',b.textContent===name)
+ if(persist){
+  try{if(phone)phone.setTheme(name);else localStorage.setItem('odmt.theme',name)}catch{}
+ }
+}
+for(const name of [...themeNames,'Classic']){
+ const b=document.createElement('button')
+ b.dataset.theme=name
+ b.innerHTML='<i></i>'+name
+ if(name==='Classic')b.style.cssText='--bg:#ffedd8;--fg:#172f3c;--accent:#ff703d;--secondary:#172f3c'
+ b.onclick=()=>{chooseTheme(name,true);$('appearance').close()}
+ $('choices').append(b)
+}
+$('themeOpen').onclick=()=>$('appearance').showModal()
+try{chooseTheme(phone?phone.theme():localStorage.getItem('odmt.theme'))}catch{chooseTheme('EVA-UI')}
+const saved=()=>phone?phone.read():localStorage.getItem(key)
+if(phone)$('storage').textContent='Saved on this phone only. Back up regularly.'
+try{raw=saved();data=parse(raw??'[]')}
+catch{ $('warning').hidden=false;$('warning').textContent='Cannot read trip storage. Saving is disabled. Check browser storage permissions or use another browser.' }
+function commit(list){
+ if(!$('warning').hidden){alert('Storage unavailable. Your changes could not be saved.');return false}
+ try{
+ if(saved()!==raw){alert('Trips changed. Reload before saving.');return false}
+ const json=JSON.stringify(list)
+ if(phone){if(!phone.write(json))throw Error()}else localStorage.setItem(key,json)
+ raw=json;data=list;return true
+ }catch{alert('Unable to save. Check available browser storage.');return false}
+}
+function offset(p,n){let d=new Date(p+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)}
+function periods(){
+ const s=$('period');s.replaceChildren()
+ const dates=new Set([month(),...data.map(t=>t.date.slice(0,7))])
+ if(period.length===7)dates.add(period)
+ for(let i=1;i<12;i++)dates.add(offset(month(),-i))
+ const years=[...new Set([...dates].map(d=>d.slice(0,4)))].sort().reverse()
+ for(const y of years){
+ s.add(new Option('All of '+y,y))
+ for(const p of [...dates].sort().reverse().filter(m=>m.startsWith(y)))s.add(new Option(new Date(p+'-01T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),p))
+ }
+ s.add(new Option('All time',''));s.value=period
+ $('prev').disabled=!period||period==='1900-01'||period==='1900'
+ $('next').disabled=!period||period==='9999-12'||period==='9999'
+}
+function show(p){period=p;$('query').value='';render()}
+$('period').onchange=e=>show(e.target.value)
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>show(period.length===4?String(+period+n):offset(period,n))
+$('query').oninput=()=>render()
+$('all').onclick=()=>show(period?'':month())
+function render(){
+ periods()
+ const q=$('query').value
+ visible=selectTrips(data,period,q)
+ $('miles').textContent=fmt(visible.reduce((sum,t)=>sum+cents(miles(t)),0)/100)
+ const days=new Set(visible.map(t=>t.date)).size
+ $('trips').innerHTML='<b>'+visible.length+'</b> trip'+(visible.length===1?'':'s')
+ $('days').innerHTML='<b>'+days+'</b> driving day'+(days===1?'':'s')
+ $('all').textContent=period?'View all trips':'View this month'
+ $('csv').disabled=!visible.length
+ const log=$('log');log.replaceChildren()
+ if(!visible.length){
+ const filtered=q.trim()||data.length
+ log.innerHTML='<div class="empty">'+icon('route')+'<h2>'+(q.trim()?'No matching trips':filtered?'No trips in this period':'Log your first trip')+'</h2><p>'+(q.trim()?'Try another client, route, or purpose.':filtered?'Choose a different period or record a trip.':'Record a client visit or other business drive to start tracking miles.')+'</p><button id="first">'+(filtered?'Show all trips':icon('plus')+'Log trip')+'</button></div>'
+ $('first').onclick=()=>filtered?show(''):openTrip()
+ }
+ for(const t of visible){
+ const row=document.createElement('div');row.className='grid'
+ row.innerHTML='<span></span><span><strong></strong><small class="sub"></small></span><span><b></b><small class="sub"></small></span><span><b></b><small class="sub"></small></span><div class="actions"></div>'
+ const [date,route,why,mi,buttons]=row.children
+ date.textContent=new Date(t.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+ route.firstChild.textContent=t.origin+(t.round?' ↔ ':' → ')+t.dest
+ route.lastChild.textContent=t.round?'Round trip':'One way'
+ why.firstChild.textContent=t.client||t.purpose;why.lastChild.textContent=t.client?t.purpose:''
+ mi.firstChild.textContent=fmt(miles(t))+' mi'
+ mi.lastChild.textContent=t.mode==='odo'?t.start+' – '+t.finish:''
+ for(const [name,label] of [['copy','Repeat trip today'],['edit','Edit trip']]){
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);b.className='plain';b.innerHTML=icon(name);b.onclick=()=>openTrip(t,name==='copy');buttons.append(b)
+ }
+ log.append(row)
+ }
+}
+function read(){return {...Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),round:$('round').checked}}
+function calculate(){
+ const t=read(),odo=t.mode==='odo'
+ $('manual').hidden=odo;$('odo').hidden=!odo
+ $('distance').disabled=odo;$('start').disabled=$('finish').disabled=!odo
+ $('distance').required=!odo;$('start').required=$('finish').required=odo
+ $('finish').setCustomValidity(odo&&t.finish&&miles(t)<=0?'End reading must exceed start.':'')
+ $('distanceLabel').textContent=t.round?'One-way distance (mi)':'Distance (mi)'
+ $('calc').textContent=(odo?'Use readings for the entire trip. ':t.round?'One-way miles are doubled. ':'')+'Total: '+fmt(Math.max(0,miles(t)))+' mi'
+ if(t.mode==='total'){
+   $('distanceLabel').textContent='Total distance (mi)'
+   $('calc').textContent=(draft?notice+'. ':'')+'Enter all miles driven. Round trip does not double this amount.'
+ }
+}
+let draft=false
+function openTrip(t,repeat=false){
+ draft=false
+ $('round').disabled=false
+ $('mode').disabled=false
+ editing=repeat?null:t?.id
+ $('title').textContent=editing?'Edit trip':repeat?'Repeat trip':'Log trip'
+ $('remove').hidden=!editing
+ $('form').reset()
+ for(const [id,cols] of [['clients',['client']],['places',['origin','dest']],['purposes',['purpose']]]){
+ $(id).replaceChildren(...[...new Set(data.flatMap(r=>cols.map(c=>r[c])).filter(Boolean))].map(v=>new Option(v,v)))
+ }
+ if(t){for(const k of fields)$(k).value=t[k];$('round').checked=t.round}
+ if(!editing){$('date').value=today();$('start').value=$('finish').value=''}
+ calculate();$('editor').showModal()
+}
+$('add').onclick=()=>openTrip()
+$('form').oninput=calculate
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const t={...read(),id:editing||Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")}
+ if(t.mode!=='odo')t.start=t.finish=''
+ else t.distance=''
+ if(!valid(t)){alert('Check the route, business purpose and distance.');return}
+ if(commit(editing?data.map(r=>r.id===editing?t:r):[t,...data])){
+ if(draft)phone.clearDraft()
+ $('editor').close();show(t.date.startsWith(period)?period:t.date.slice(0,7))
+ }
+}
+$('remove').onclick=()=>{if(confirm('Delete this trip from your log?')&&commit(data.filter(t=>t.id!==editing))){$('editor').close();render()}}
+function download(name,content,type){
+ if(phone){phone.save(name,content);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('csv').onclick=()=>download('ODMT-'+(period||'all')+($('query').value?'-filtered':'')+'.csv','\uFEFF'+report(visible),'text/csv;charset=utf-8')
+$('backup').onclick=()=>$('back').showModal()
+$('save').onclick=()=>download('ODMT-'+today()+'.json',JSON.stringify(data,null,2),'application/json')
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ e.target.value=''
+ try{
+ const ids=new Set(data.map(t=>t.id)),extra=parse(await file.text()).filter(t=>!ids.has(t.id))
+ if(!extra.length){alert('No new trips in this backup.');return}
+ if(confirm('Add '+extra.length+' trips from this backup?')&&commit([...data,...extra])){$('back').close();show('')}
+ }catch{alert('This file could not be read as an ODMT backup.')}
+}
+let tracking='idle',tripDate='',total='',notice=''
+function gpsState(state,date,meters,hint){
+ const ended=tracking==='active'&&state==='review'
+ tracking=state;tripDate=date;total=(meters/1609.344).toFixed(2);notice=hint
+ $('gps').hidden=false;$('gps').dataset.state=state
+ $('live').textContent=state==='idle'?'GPS trip':total+' mi · '+(state==='active'?'In progress':'Trip ended')
+ $('signal').textContent=state==='idle'?'Only while tracking. No route saved.':hint
+ $('track').textContent=state==='idle'?'Start trip':state==='active'?'End trip':'Review trip'
+ $('discard').hidden=state!=='review'
+ if(ended&&!document.querySelector('dialog[open]'))review()
+}
+function review(){
+ openTrip();draft=true
+ $('title').textContent='Review GPS trip'
+ $('date').value=tripDate
+ $('distance').value=+total?total:''
+ $('mode').disabled=true
+ $('mode').value='total'
+ calculate()
+}
+$('track').onclick=()=>{
+ if(tracking==='active')phone.end()
+ else if(tracking==='review')review()
+ else phone.begin()
+}
+$('discard').onclick=()=>{if(confirm('Discard this unsaved GPS trip?'))phone.clearDraft()}
+render()
+</script>
+</body></html>

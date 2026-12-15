@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.odmt.trips" android:versionCode="4" android:versionName="1.3">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+ <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <application android:allowBackup="false" android:label="ODMT" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".Home" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".WidgetStart" android:exported="false" android:excludeFromRecents="true"
+   android:taskAffinity="local.odmt.trips.widget" android:launchMode="singleTask"
+   android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
+  <receiver android:name=".TripWidget" android:exported="false" android:label="ODMT trips">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/trip_widget"/>
+  </receiver>
+  <service android:name=".Drive" android:exported="false" android:foregroundServiceType="location"/>
+ </application>
+</manifest>
