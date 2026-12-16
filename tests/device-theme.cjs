@@ -1,0 +1,25 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try{
+  const p=await browser.newPage({viewport:{width:320,height:650},colorScheme:'dark'})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(String(e)))
+  p.setDefaultTimeout(4000)
+  await p.goto(require('node:url').pathToFileURL(process.cwd()+'/index.html').href)
+  const theme=name=>p.waitForFunction(n=>document.body.dataset.theme===n,name)
+  await theme('Monochrome')
+  await p.evaluate(()=>document.querySelector('#dest').value='Test trip')
+  await p.emulateMedia({colorScheme:'light'});await theme('Paper')
+  assert.equal(await p.inputValue('#dest'),'Test trip')
+  await p.click('#themeOpen');await p.click('#choices [data-theme="Nothing"]')
+  await p.emulateMedia({colorScheme:'dark'});await p.reload();await theme('Nothing')
+  await p.click('#themeOpen');await p.click('#deviceTheme')
+  await p.reload();await theme('Monochrome')
+  await p.emulateMedia({colorScheme:'light'});await theme('Paper')
+  assert.equal(await p.getAttribute('#deviceTheme','aria-pressed'),'true')
+  assert.deepEqual(errors,[])
+  console.log('ODMT device defaults, trip fields, manual override, restart and system reset passed')
+ }finally{await browser.close()}
+})()

@@ -20,6 +20,10 @@ All 21 themes extend behind the system bars. ODMT keeps controls clear of the st
 
 Run `node tests/edge.cjs` with the preview test dependencies to check portrait and landscape layouts with simulated system bars.
 
+## Device theme
+
+New installations use Paper in Android light mode and Monochrome in dark mode. Tap the half-circle theme button to select a fixed preset or **Follow device**. Existing selections stay in place.
+
 ## Frutiger Aero
 
 Tap the half-circle theme button and choose **Frutiger Aero**. The mountain and lake scene follows the phone’s local clock, with an approximate moon phase at night. It uses no location or weather lookup. The theme stays selected when you reopen ODMT.

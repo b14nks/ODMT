@@ -133,6 +133,10 @@ public class Home extends TripAccess {
         web.addJavascriptInterface(new Bridge(),"Phone");
         web.loadUrl("file:///android_asset/index.html");
     }
+    @Override public void onConfigurationChanged(android.content.res.Configuration config){
+        super.onConfigurationChanged(config);
+        if(ready)web.evaluateJavascript("refreshDeviceTheme()",null);
+    }
     protected void onNewIntent(Intent intent){
         super.onNewIntent(intent);
         reviewRequested=TripWidget.REVIEW.equals(intent.getAction());
@@ -147,7 +151,11 @@ public class Home extends TripAccess {
         @JavascriptInterface public void icons(boolean topDark,boolean bottomDark){
             runOnUiThread(()->{darkTop=topDark;darkBottom=bottomDark;systemIcons();});
         }
-        @JavascriptInterface public String theme(){return book.getString("theme","EVA-UI");}
+        @JavascriptInterface public boolean darkMode(){
+            return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        }
+        @JavascriptInterface public String theme(){return book.getString("theme","device");}
         @JavascriptInterface public void setTheme(String name){book.edit().putString("theme",name).apply();}
         @JavascriptInterface public String read(){return book.getString("trips",null);}
         @JavascriptInterface public boolean write(String data){boolean ok=book.edit().putString("trips",data).commit();if(ok)handler.post(()->TripWidget.refresh(Home.this));return ok;}
