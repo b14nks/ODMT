@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.*;
 import android.webkit.*;
 import android.view.*;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -45,11 +46,30 @@ public class Home extends TripAccess {
         book=getSharedPreferences("odmt",MODE_PRIVATE);
         web=new WebView(this);
         web.setBackgroundColor(0xff172f3c);
-        web.setOnApplyWindowInsetsListener((v,in)->{
-            v.setPadding(in.getSystemWindowInsetLeft(),in.getSystemWindowInsetTop(),in.getSystemWindowInsetRight(),in.getSystemWindowInsetBottom());
-            return in.consumeSystemWindowInsets();
-        });
-        setContentView(web);
+        // Keep the entire WebView inside the usable screen. WebView padding
+        // alone does not reliably move the HTML viewport below the status bar.
+        FrameLayout viewport=new FrameLayout(this);
+        viewport.setBackgroundColor(0xff172f3c);
+        viewport.addView(web,new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT));
+        if(Build.VERSION.SDK_INT>=30){
+            getWindow().setDecorFitsSystemWindows(false);
+            viewport.setOnApplyWindowInsetsListener((v,insets)->{
+                android.graphics.Insets safe=insets.getInsets(
+                    WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
+                v.setPadding(safe.left,safe.top,safe.right,safe.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        // Older releases use the window's default fitting and adjustResize.
+        setContentView(viewport);
+        if(Build.VERSION.SDK_INT>=30){
+            WindowInsetsController controller=getWindow().getInsetsController();
+            if(controller!=null)controller.setSystemBarsAppearance(0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+            viewport.requestApplyInsets();
+        }
         WebSettings w=web.getSettings();
         w.setJavaScriptEnabled(true);
         w.setAllowFileAccess(false);

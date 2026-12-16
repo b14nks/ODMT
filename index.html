@@ -427,6 +427,8 @@ for(const name of [...themeNames,'Classic']){
  b.onclick=()=>{chooseTheme(name,true);$('appearance').close()}
  $('choices').append(b)
 }
+// Keep the header fully visible after a short landscape dialog scrolls.
+for(const id of ['appearance','back'])$(id).addEventListener('close',()=>window.scrollTo(0,0))
 $('themeOpen').onclick=()=>$('appearance').showModal()
 try{chooseTheme(phone?phone.theme():localStorage.getItem('odmt.theme'))}catch{chooseTheme('EVA-UI')}
 const saved=()=>phone?phone.read():localStorage.getItem(key)
