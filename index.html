@@ -237,12 +237,52 @@ body[data-theme="Frutiger Aero"]:not(.customPalette) :focus-visible{outline:2px 
  body[data-theme="Frutiger Aero"]:not(.customPalette) #gps strong{font-size:16px}
  body[data-theme="Frutiger Aero"]:not(.customPalette) #choices{gap:6px}
 }
+:root{--safe-left:0px;--safe-top:0px;--safe-bottom:0px;--safe-right:0px}
+html,body{overflow:hidden;height:100%}
+body:after{content:"";position:fixed;inset:0 0 auto;height:var(--safe-top);background:var(--bar);pointer-events:none}
+#viewport{position:fixed;inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);overflow:auto;overscroll-behavior:contain}
+body dialog:modal{inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);margin:auto;max-width:calc(100% - var(--safe-left) - var(--safe-right) - 18px)!important;max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 20px)!important;overscroll-behavior:contain}
+#picker,#messageBox{padding:17px;width:min(430px,94vw)}
+#picker[open]{display:flex;flex-direction:column;gap:12px}
+#menuItems{display:grid;gap:6px;overflow:auto;overscroll-behavior:contain;padding:2px;grid-auto-rows:max-content}
+#menuItems>button{justify-content:space-between;text-align:left;min-height:44px}
+#menuItems small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+#menuItems>button[aria-pressed=true]:after{content:'✓';font-size:18px}
+#menuItems button[aria-pressed=true]{background:var(--accent);color:var(--bg,#172f3c);font-weight:700}
+body[data-theme="Frutiger Aero"] #menuItems button[aria-pressed=true]{background:var(--lime);color:#154308;border-color:#58870a}
+#pickPeriod,.pickerTrigger{justify-content:space-between;text-align:left;gap:6px}
+#pickPeriod{flex:1;justify-content:center;color:var(--ink);background:transparent;box-shadow:none;border:0;white-space:nowrap}
+#pickPeriod:after,.pickerTrigger:after{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.pickerTrigger{min-height:44px;font-weight:400;font-size:15px;padding:9px 11px}
+.monthNav{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.monthNav button{padding:9px}
+.monthNav input{width:78px;padding:8px;text-align:center;appearance:textfield}
+.monthNav input::-webkit-inner-spin-button{display:none}
+.dateGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;align-items:center}
+.dateGrid span{padding:9px 0;color:var(--muted);font-size:12px}
+#menuItems .dateGrid button{padding:0;min-height:39px;box-shadow:none;background:transparent;border:1px solid transparent;color:var(--fg,var(--ink))}
+#menuItems .dateGrid [aria-current=date]{border-color:var(--accent)}
+#menuItems .dateGrid button[aria-pressed=true]{background:var(--accent);color:var(--bg,var(--ink))}
+body[data-theme="Frutiger Aero"] #menuItems .dateGrid button[aria-pressed=true]{background:var(--aqua);color:#03223c;border-color:#057bab}
+#menuItems button.todayBtn{justify-content:center}
+#messageText{margin:8px 0 20px;overflow-wrap:anywhere}
+body[data-theme="Frutiger Aero"] #messageOK[data-destructive="true"]{background:linear-gradient(#fff7e8,#ffbc91 46%,#ff905c 49%,#ffd6a2);color:#65200d;border-color:#b64c20}
+body[data-theme="Frutiger Aero"] dialog::backdrop{background:#05355251}
+#editor[open] ~ dialog::backdrop,#back[open] ~ dialog::backdrop{background:#05355236}
+#picker .monthNav button{flex:none}
+.suggestions:empty{display:none}
+.suggestions{display:flex;gap:4px;overflow:auto}
+.suggestions button{padding:6px 9px;flex:none;max-width:100%;font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#round{appearance:none;display:grid;place-content:center;border-radius:5px;padding:0;border:1px solid currentColor}
+#round:checked:before{content:'✓';font-weight:bold;color:var(--fg,var(--ink))}
+@media(max-width:370px){#picker{padding:11px}.monthNav{font-size:14px;gap:4px}.monthNav input{width:62px}.pickerTrigger{font-size:13px;padding:8px 6px}}
 </style>
 <body>
+<div id="viewport">
 <header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and restore" title="Backup and restore" data-icon="folder">Backup & restore</button></div></nav></header>
 <dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><div id="choices"></div></dialog><main>
 <p id="warning" hidden></p>
-<div class="row top"><h1>Business mileage</h1><div class="actions"><div class="period"><button id="prev" aria-label="Previous month" data-icon="left"></button><select id="period" aria-label="Reporting period"></select><button id="next" aria-label="Next month" data-icon="right"></button></div><button class="primary" id="add" data-icon="plus">Log trip</button></div></div>
+<div class="row top"><h1>Business mileage</h1><div class="actions"><div class="period"><button id="prev" aria-label="Previous month" data-icon="left"></button><button id="pickPeriod" aria-label="Reporting period" aria-haspopup="dialog"></button><select hidden id="period" aria-label="Reporting period"></select><button id="next" aria-label="Next month" data-icon="right"></button></div><button class="primary" id="add" data-icon="plus">Log trip</button></div></div>
 <section id="gps" class="row" hidden>
 <div><strong id="live"></strong><p id="signal"></p></div>
 <div class="actions"><button id="discard" hidden>Discard</button><button class="primary" id="track"></button></div>
@@ -281,14 +321,14 @@ body[data-theme="Frutiger Aero"]:not(.customPalette) :focus-visible{outline:2px 
 <div class="grid head"><span>Date</span><span>Route</span><span>Business purpose</span><span>Miles</span></div>
 <div id="log"></div></section>
 <footer><span id="storage">Saved in this browser on this device. Back up regularly.</span><button class="plain" id="all">View all trips</button></footer>
-</main>
-<dialog id="editor"><form id="form">
+</main></div>
+<dialog id="editor"><form id="form" autocomplete="off">
 <div class="row"><h2 id="title">Log trip</h2><button class="plain" type="button" aria-label="Close" data-close data-icon="close"></button></div>
-<div class="two"><label>Date<input id="date" required type="date" min="1900-01-01" max="9999-12-31"></label><label>Client (optional)<input id="client" list="clients" placeholder="Client name" maxlength="160"></label></div>
-<div class="two"><label>From<input required id="origin" list="places" placeholder="Office" maxlength="250"></label><label>To<input required id="dest" list="places" placeholder="Client site" maxlength="250"></label></div>
+<div class="two"><label>Date<button class="pickerTrigger" id="pickDate" type="button" aria-haspopup="dialog"></button><input id="date" type="hidden" min="1900-01-01" max="9999-12-31"></label><label>Client (optional)<input id="client" placeholder="Client name" maxlength="160"></label></div>
+<div class="two"><label>From<input required id="origin" placeholder="Office" maxlength="250"></label><label>To<input required id="dest" placeholder="Client site" maxlength="250"></label></div>
 <datalist id="clients"></datalist><datalist id="places"></datalist><datalist id="purposes"></datalist>
-<label>Business purpose<input id="purpose" required list="purposes" placeholder="e.g. Project kickoff meeting" maxlength="300"></label>
-<label>Distance entry<select id="mode"><option value="manual">One-way miles</option><option value="total">Total trip miles</option><option value="odo">Odometer readings</option></select></label>
+<label>Business purpose<input id="purpose" required placeholder="e.g. Project kickoff meeting" maxlength="300"></label>
+<label>Distance entry<button id="pickMode" class="pickerTrigger" type="button" aria-haspopup="dialog"></button><select hidden id="mode"><option value="manual">One-way miles</option><option value="total">Total trip miles</option><option value="odo">Odometer readings</option></select></label>
 <div id="manual" class="fields"><label><span id="distanceLabel">Distance (mi)</span><input id="distance" type="number" step=".01" min=".01" max="999999" inputmode="decimal" placeholder="0.0"></label></div>
 <div id="odo" class="two" hidden><label>Start (mi)<input id="start" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label><label>End (mi)<input id="finish" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label></div>
 <label class="check"><input id="round" type="checkbox">Round trip</label>
@@ -297,7 +337,9 @@ body[data-theme="Frutiger Aero"]:not(.customPalette) :focus-visible{outline:2px 
 </form></dialog>
 <dialog id="back"><div class="fields"><div class="row"><h2>Backup & restore</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
 <p>Save all trips before clearing data, uninstalling, or changing devices. Keep this unencrypted file in a private folder.</p><button id="save" class="primary" data-icon="download">Download backup</button>
-<label>Restore an ODMT backup<input type="file" id="file" accept=".json"></label><p>Restoring adds missing trips and keeps existing records with the same ID.</p></div></dialog>
+<button id="restoreFile" data-icon="folder">Restore backup</button><input type="file" id="file" accept=".json" hidden><p>Restoring adds missing trips and keeps existing records with the same ID.</p></div></dialog>
+<dialog id="picker" aria-labelledby="menuTitle"><div class="row"><h2 id="menuTitle"></h2><button data-close data-icon="close" class="plain" aria-label="Close"></button></div><div id="menuItems"></div></dialog>
+<dialog id="messageBox" aria-labelledby="messageText"><h2 id="messageText"></h2><div class="actions end"><button id="messageCancel" data-close>Cancel</button><button id="messageOK" class="primary">OK</button></div></dialog>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
@@ -331,6 +373,143 @@ function report(rows){
 }
 let data=[],raw=null,period=month(),editing=null,visible=[]
 const phone=window.Phone
+// The WebView draws behind the bars. Keep scrolling controls and dialogs inside them.
+function setSafeArea(left,top,right,bottom){
+ for(const [side,value] of Object.entries({left,top,right,bottom})){
+  document.documentElement.style.setProperty('--safe-'+side,Math.ceil(value/window.devicePixelRatio)+'px')
+ }
+}
+function syncBars(){
+ const dark=color=>{
+  const [r,g,b]=color.match(/\d+/g).slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+  return .2126*r+.7152*g+.0722*b>.179
+ }
+ const header=getComputedStyle(document.querySelector('header')).backgroundColor
+ const bg=getComputedStyle(document.body).backgroundColor
+ const bar=header==='rgba(0, 0, 0, 0)'?'transparent':header
+ document.documentElement.style.setProperty('--bar',bar)
+ phone?.icons?.(dark(bar==='transparent'?bg:bar),dark(bg))
+}
+function dismissMenu(){
+ const active=['messageBox','picker','editor','back','appearance'].map($).find(d=>d.open)
+ if(!active)return false
+ active.close()
+ return true
+}
+function messageBox(text,action){
+ const box=$('messageBox')
+ $('messageText').textContent=text
+ $('messageCancel').hidden=!action
+ $('messageOK').textContent=action||'OK'
+ $('messageOK').dataset.destructive=String(action==='Delete'||action==='Discard')
+ $('messageOK').onclick=()=>box.close('yes')
+ box.returnValue=''
+ return new Promise(resolve=>{
+  box.addEventListener('close',()=>resolve(box.returnValue==='yes'),{once:true})
+  box.showModal()
+ })
+}
+function optionsMenu(title,items,value,select){
+ const body=$('menuItems'),box=$('picker')
+ $('menuTitle').textContent=title
+ body.replaceChildren()
+ for(const [key,name,hint] of items){
+  const b=document.createElement('button')
+  b.type='button'
+  b.setAttribute('aria-pressed',String(key===value))
+  const label=document.createElement('span')
+  label.textContent=name
+  if(hint){
+   const help=document.createElement('small')
+   help.textContent=hint
+   label.append(help)
+  }
+  b.append(label)
+  b.onclick=()=>{box.close();select(key)}
+  body.append(b)
+ }
+ box.showModal()
+ body.scrollTop=0
+ body.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+}
+$('pickPeriod').onclick=()=>optionsMenu('Reporting period',Array.from($('period').options,o=>[o.value,o.text]),period,show)
+$('pickMode').onclick=()=>optionsMenu('Distance entry',[
+ ['manual','One-way miles','Double the distance for a round trip.'],
+ ['total','Total trip miles','Use the full distance driven.'],
+ ['odo','Odometer readings','Subtract the start reading from the end.']
+],$('mode').value,v=>{$('mode').value=v;calculate()})
+function syncInputs(){
+ $('pickMode').textContent=$('mode').selectedOptions[0].text
+ $('pickMode').disabled=$('mode').disabled
+ $('pickDate').textContent=new Date($('date').value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+}
+$('pickDate').onclick=()=>{
+ const box=$('picker'),content=$('menuItems')
+ $('menuTitle').textContent='Trip date'
+ let monthKey=$('date').value.slice(0,7)
+ const select=value=>{$('date').value=value;syncInputs();box.close()}
+ function draw(){
+  const start=new Date(monthKey+'-01T12:00:00')
+  const days=new Date(start.getFullYear(),start.getMonth()+1,0).getDate()
+  content.innerHTML='<div class="monthNav"><button aria-label="Previous month">'+icon('left')+'</button><b></b><input type="number" inputmode="numeric" min="1900" max="9999" aria-label="Year"><button aria-label="Next month">'+icon('right')+'</button></div><div class="dateGrid"></div><button class="todayBtn">Today</button>'
+  const [prev,caption,year,next]=content.firstChild.children
+  caption.textContent=start.toLocaleString('en-US',{month:'long'})
+  year.value=start.getFullYear()
+  year.onchange=()=>{
+   if(year.value&&year.validity.valid){monthKey=year.valueAsNumber+monthKey.slice(4);draw()}
+   else year.value=start.getFullYear()
+  }
+  year.onkeydown=e=>{if(e.key==='Enter')year.blur()}
+  prev.disabled=monthKey==='1900-01'
+  next.disabled=monthKey==='9999-12'
+  prev.onclick=()=>{monthKey=offset(monthKey,-1);draw()}
+  next.onclick=()=>{monthKey=offset(monthKey,1);draw()}
+  const grid=content.children[1]
+  for(const day of ['Su','Mo','Tu','We','Th','Fr','Sa']){
+   const head=document.createElement('span');head.textContent=day;grid.append(head)
+  }
+  for(let i=1;i<=days;i++){
+   const day=monthKey+'-'+String(i).padStart(2,'0')
+   const b=document.createElement('button')
+   if(i===1)b.style.gridColumnStart=start.getDay()+1
+   b.textContent=i
+   b.setAttribute('aria-label',day)
+   b.setAttribute('aria-pressed',String(day===$('date').value))
+   if(day===today())b.setAttribute('aria-current','date')
+   b.onclick=()=>select(day);grid.append(b)
+  }
+  content.lastChild.onclick=()=>select(today())
+ }
+ draw();box.showModal();content.scrollTop=0
+}
+for(const [field,list] of [['client','clients'],['origin','places'],['dest','places'],['purpose','purposes']]){
+ const input=$(field)
+ const wrap=document.createElement('div')
+ wrap.className='suggestions'
+ input.after(wrap)
+ const suggest=()=>{
+  const term=input.value.trim().toLowerCase()
+  wrap.replaceChildren()
+  for(const option of Array.from($(list).options).filter(o=>o.value!==input.value&&o.value.toLowerCase().includes(term)).slice(0,4)){
+   const b=document.createElement('button')
+   b.type='button';b.textContent=option.value
+   b.onmousedown=e=>e.preventDefault()
+   b.onclick=e=>{e.preventDefault();input.value=option.value;wrap.replaceChildren();input.focus()}
+   wrap.append(b)
+  }
+ }
+ input.addEventListener('input',suggest)
+ input.addEventListener('focus',suggest)
+ input.addEventListener('blur',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))wrap.replaceChildren()},200))
+}
+$('restoreFile').onclick=()=>$('file').click()
+$('form').addEventListener('invalid',e=>{
+ e.preventDefault()
+ if(!$('messageBox').open){
+  const field=e.target
+  messageBox(field.closest('label').innerText.trim()+' — '+field.validationMessage).then(()=>field.focus())
+ }
+},true)
 const themeNames=["Paper","Nothing","EVA-UI","Frost","Phosphor","Amber","Blueprint","Sakura","Midnight","Monochrome","Solaris","Industrial","Ocean","Bonsai","Vapor","Oxide","EVA-UI Modern","EVA-UI Mono","Gameboy","Frutiger Aero"]
 // A continuous, high resolution version of the mountain scene for Aero.
 function drawAero(ctx,night,phase,lunar,frame=0){
@@ -414,6 +593,7 @@ function chooseTheme(name,persist){
  if(name==='Classic')delete document.body.dataset.theme
  else document.body.dataset.theme=name
  paintAero()
+ syncBars()
  for(const b of $('choices').children)b.setAttribute('aria-pressed',b.textContent===name)
  if(persist){
   try{if(phone)phone.setTheme(name);else localStorage.setItem('odmt.theme',name)}catch{}
@@ -428,7 +608,7 @@ for(const name of [...themeNames,'Classic']){
  $('choices').append(b)
 }
 // Keep the header fully visible after a short landscape dialog scrolls.
-for(const id of ['appearance','back'])$(id).addEventListener('close',()=>window.scrollTo(0,0))
+for(const id of ['appearance','back'])$(id).addEventListener('close',()=>$('viewport').scrollTo(0,0))
 $('themeOpen').onclick=()=>$('appearance').showModal()
 try{chooseTheme(phone?phone.theme():localStorage.getItem('odmt.theme'))}catch{chooseTheme('EVA-UI')}
 const saved=()=>phone?phone.read():localStorage.getItem(key)
@@ -436,13 +616,13 @@ if(phone)$('storage').textContent='Saved on this phone only. Back up regularly.'
 try{raw=saved();data=parse(raw??'[]')}
 catch{ $('warning').hidden=false;$('warning').textContent='Cannot read trip storage. Saving is disabled. Check browser storage permissions or use another browser.' }
 function commit(list){
- if(!$('warning').hidden){alert('Storage unavailable. Your changes could not be saved.');return false}
+ if(!$('warning').hidden){messageBox('Storage unavailable. Your changes could not be saved.');return false}
  try{
- if(saved()!==raw){alert('Trips changed. Reload before saving.');return false}
+ if(saved()!==raw){messageBox('Trips changed. Reload before saving.');return false}
  const json=JSON.stringify(list)
  if(phone){if(!phone.write(json))throw Error()}else localStorage.setItem(key,json)
  raw=json;data=list;return true
- }catch{alert('Unable to save. Check available browser storage.');return false}
+ }catch{messageBox('Unable to save. Check available browser storage.');return false}
 }
 function offset(p,n){let d=new Date(p+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)}
 function periods(){
@@ -455,7 +635,7 @@ function periods(){
  s.add(new Option('All of '+y,y))
  for(const p of [...dates].sort().reverse().filter(m=>m.startsWith(y)))s.add(new Option(new Date(p+'-01T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),p))
  }
- s.add(new Option('All time',''));s.value=period
+ s.add(new Option('All time',''));s.value=period;$('pickPeriod').textContent=s.selectedOptions[0].text
  $('prev').disabled=!period||period==='1900-01'||period==='1900'
  $('next').disabled=!period||period==='9999-12'||period==='9999'
 }
@@ -498,6 +678,7 @@ function render(){
 }
 function read(){return {...Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),round:$('round').checked}}
 function calculate(){
+ syncInputs()
  const t=read(),odo=t.mode==='odo'
  $('manual').hidden=odo;$('odo').hidden=!odo
  $('distance').disabled=odo;$('start').disabled=$('finish').disabled=!odo
@@ -533,13 +714,13 @@ $('form').onsubmit=e=>{
  const t={...read(),id:editing||Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")}
  if(t.mode!=='odo')t.start=t.finish=''
  else t.distance=''
- if(!valid(t)){alert('Check the route, business purpose and distance.');return}
+ if(!valid(t)){messageBox('Check the route, business purpose and distance.');return}
  if(commit(editing?data.map(r=>r.id===editing?t:r):[t,...data])){
  if(draft)phone.clearDraft()
  $('editor').close();show(t.date.startsWith(period)?period:t.date.slice(0,7))
  }
 }
-$('remove').onclick=()=>{if(confirm('Delete this trip from your log?')&&commit(data.filter(t=>t.id!==editing))){$('editor').close();render()}}
+$('remove').onclick=async()=>{if(await messageBox('Delete this trip from your log?','Delete')&&commit(data.filter(t=>t.id!==editing))){$('editor').close();render()}}
 function download(name,content,type){
  if(phone){phone.save(name,content);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -552,9 +733,9 @@ $('file').onchange=async e=>{
  e.target.value=''
  try{
  const ids=new Set(data.map(t=>t.id)),extra=parse(await file.text()).filter(t=>!ids.has(t.id))
- if(!extra.length){alert('No new trips in this backup.');return}
- if(confirm('Add '+extra.length+' trips from this backup?')&&commit([...data,...extra])){$('back').close();show('')}
- }catch{alert('This file could not be read as an ODMT backup.')}
+ if(!extra.length){messageBox('No new trips in this backup.');return}
+ if(await messageBox('Add '+extra.length+' trips from this backup?','Restore')&&commit([...data,...extra])){$('back').close();show('')}
+ }catch{messageBox('This file could not be read as an ODMT backup.')}
 }
 let tracking='idle',tripDate='',total='',notice=''
 function gpsState(state,date,meters,hint){
@@ -581,7 +762,7 @@ $('track').onclick=()=>{
  else if(tracking==='review')review()
  else phone.begin()
 }
-$('discard').onclick=()=>{if(confirm('Discard this unsaved GPS trip?'))phone.clearDraft()}
+$('discard').onclick=async()=>{if(await messageBox('Discard this unsaved GPS trip?','Discard'))phone.clearDraft()}
 render()
 </script>
 </body></html>

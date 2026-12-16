@@ -10,7 +10,17 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
-## Frutiger Aero in 1.4.1
+## Edge-to-edge themes in 1.4.3
+
+All 21 themes extend behind the system bars. ODMT keeps controls clear of the status icons, camera cutout and navigation area. Trip dates, reporting periods, distance options and confirmations use the selected theme. Android handles permission prompts, the keyboard and file selection.
+
+![Frutiger Aero dashboard, GPS tracking and date selection with sample data and simulated system bars](ODMT-1.4.3.png)
+
+[Menus and confirmations](ODMT-Menus.png) · [Theme picker and backups](ODMT-Settings.png)
+
+Run `node tests/edge.cjs` with the preview test dependencies to check portrait and landscape layouts with simulated system bars.
+
+## Frutiger Aero
 
 Tap the half-circle theme button and choose **Frutiger Aero**. The mountain and lake scene follows the phone’s local clock, with an approximate moon phase at night. It uses no location or weather lookup. The theme stays selected when you reopen ODMT.
 
