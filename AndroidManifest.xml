@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.odmt.trips" android:versionCode="9" android:versionName="1.4.4">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.odmt.trips" android:versionCode="10" android:versionName="1.5">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -12,6 +12,8 @@
   <activity android:name=".WidgetStart" android:exported="false" android:excludeFromRecents="true"
    android:taskAffinity="local.odmt.trips.widget" android:launchMode="singleTask"
    android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
+  <receiver android:name=".KrnlThemeReceiver" android:enabled="false" android:exported="true"
+   android:permission="app.krnl.home.permission.SHARE_THEME"/>
   <receiver android:name=".TripWidget" android:exported="false" android:label="ODMT trips">
    <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
    <meta-data android:name="android.appwidget.provider" android:resource="@xml/trip_widget"/>

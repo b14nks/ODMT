@@ -3,6 +3,7 @@ package local.odmt.trips;
 import android.Manifest;
 import android.app.*;
 import android.content.*;
+import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.*;
@@ -16,6 +17,19 @@ import org.json.*;
 
 public class Home extends TripAccess {
     private WebView web;
+    private final SharedPreferences.OnSharedPreferenceChangeListener themes=(prefs,key)->{
+        if(KrnlThemeReceiver.LAST.equals(key))refreshKrnl();
+    };
+    private void refreshKrnl(){
+        if(ready&&visible&&!isDestroyed())web.evaluateJavascript("refreshKrnlTheme()",null);
+    }
+    private void follow(boolean enabled){
+        PackageManager pm=getPackageManager();
+        ComponentName component=new ComponentName(this,KrnlThemeReceiver.class);
+        int target=enabled?PackageManager.COMPONENT_ENABLED_STATE_ENABLED:PackageManager.COMPONENT_ENABLED_STATE_DEFAULT;
+        if(pm.getComponentEnabledSetting(component)!=target)
+            pm.setComponentEnabledSetting(component,target,PackageManager.DONT_KILL_APP);
+    }
     private int left,top,right,bottom;
     private boolean darkTop,darkBottom;
 
@@ -108,6 +122,8 @@ public class Home extends TripAccess {
         reviewRequested=saved==null&&TripWidget.REVIEW.equals(getIntent().getAction());
         drive=getSharedPreferences("odmt_drive",MODE_PRIVATE);
         book=getSharedPreferences("odmt",MODE_PRIVATE);
+        follow(KrnlThemeReceiver.MODE.equals(book.getString("theme","device")));
+        book.registerOnSharedPreferenceChangeListener(themes);
         web=new WebView(this);
         edgeLayout();
         WebSettings w=web.getSettings();
@@ -119,7 +135,7 @@ public class Home extends TripAccess {
         w.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setWebViewClient(new WebViewClient(){
             public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
-            public void onPageFinished(WebView v,String url){ready=true;sendInsets();update.run();}
+            public void onPageFinished(WebView v,String url){ready=true;refreshKrnl();sendInsets();update.run();}
         });
         web.setWebChromeClient(new WebChromeClient(){
             public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){
@@ -141,9 +157,9 @@ public class Home extends TripAccess {
         super.onNewIntent(intent);
         reviewRequested=TripWidget.REVIEW.equals(intent.getAction());
     }
-    protected void onResume(){TripWidget.refresh(this);super.onResume();visible=true;update.run();}
+    protected void onResume(){TripWidget.refresh(this);super.onResume();visible=true;refreshKrnl();update.run();}
     protected void onPause(){visible=false;handler.removeCallbacks(update);super.onPause();}
-    protected void onDestroy(){web.destroy();super.onDestroy();}
+    protected void onDestroy(){book.unregisterOnSharedPreferenceChangeListener(themes);web.destroy();super.onDestroy();}
     public void onBackPressed(){
         web.evaluateJavascript("dismissMenu()",v->{if(!"true".equals(v))moveTaskToBack(true);});
     }
@@ -156,7 +172,14 @@ public class Home extends TripAccess {
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         }
         @JavascriptInterface public String theme(){return book.getString("theme","device");}
-        @JavascriptInterface public void setTheme(String name){book.edit().putString("theme",name).apply();}
+        @JavascriptInterface public String krnlTheme(){return book.getString(KrnlThemeReceiver.LAST,"");}
+        @JavascriptInterface public void setTheme(String name){
+            boolean enabled=KrnlThemeReceiver.MODE.equals(name);
+            SharedPreferences.Editor edit=book.edit().putString("theme",name);
+            if(!enabled)edit.remove(KrnlThemeReceiver.LAST);
+            edit.apply();
+            follow(enabled);
+        }
         @JavascriptInterface public String read(){return book.getString("trips",null);}
         @JavascriptInterface public boolean write(String data){boolean ok=book.edit().putString("trips",data).commit();if(ok)handler.post(()->TripWidget.refresh(Home.this));return ok;}
         @JavascriptInterface public void begin(){runOnUiThread(()->start());}

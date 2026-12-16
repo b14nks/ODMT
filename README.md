@@ -10,6 +10,12 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
+## Follow KRNL in ODMT 1.5
+
+Theme sync is optional and requires a KRNL version with **Sync theme** under ODMT. Install both apps in the same Android profile. In ODMT, tap the half-circle theme button and select **Follow KRNL**. Then open **Settings → App connections → ODMT → Sync theme** in KRNL. The trip widget can stay off.
+
+ODMT follows the device until the first preset arrives, then remembers the last preset. Only the preset name is shared. Custom colors stay in KRNL. Select **Follow device** or a manual preset in ODMT to stop following KRNL.
+
 ## Edge-to-edge themes in 1.4.3
 
 All 21 themes extend behind the system bars. ODMT keeps controls clear of the status icons, camera cutout and navigation area. Trip dates, reporting periods, distance options and confirmations use the selected theme. Android handles permission prompts, the keyboard and file selection.

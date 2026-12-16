@@ -127,8 +127,8 @@ nav .actions{gap:6px}
 #choices button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px}
 #choices i{flex:none;width:13px;height:13px;background:var(--accent);box-shadow:4px 3px var(--secondary);margin-right:4px}
 #appearance{padding:16px}
-#deviceTheme{width:100%;margin-bottom:10px;background:var(--bg);color:var(--fg);border-color:var(--line)}
-#deviceTheme[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px}
+#krnlTheme,#deviceTheme{width:100%;margin-bottom:10px;background:var(--bg);color:var(--fg);border-color:var(--line)}
+#krnlTheme[aria-pressed=true],#deviceTheme[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px}
 #appearance .row{margin-bottom:12px}
 @media(max-width:650px){[data-theme] .hero{padding:20px 16px 58px}[data-theme] .scene{height:62px;width:100%;bottom:0}[data-theme] .big{font-size:clamp(31px,9vw,44px)}.brand{gap:6px;font-size:18px}.brand svg{width:32px;height:32px}#backup{font-size:0;gap:0;padding:9px}}
 @media(max-width:380px){#choices button{font-size:11px}#appearance{padding:11px}.top h1{font-size:19px}}
@@ -278,11 +278,13 @@ body[data-theme="Frutiger Aero"] dialog::backdrop{background:#05355251}
 #round{appearance:none;display:grid;place-content:center;border-radius:5px;padding:0;border:1px solid currentColor}
 #round:checked:before{content:'✓';font-weight:bold;color:var(--fg,var(--ink))}
 @media(max-width:370px){#picker{padding:11px}.monthNav{font-size:14px;gap:4px}.monthNav input{width:62px}.pickerTrigger{font-size:13px;padding:8px 6px}}
+#krnlNote{margin:0 0 12px;font-size:13px}
+#krnlTheme[aria-pressed=true]{font-weight:bold}
 </style>
 <body>
 <div id="viewport">
 <header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and restore" title="Backup and restore" data-icon="folder">Backup & restore</button></div></nav></header>
-<dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><button id="deviceTheme">Follow device · Paper / Monochrome</button><div id="choices"></div></dialog><main>
+<dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><button id="deviceTheme">Follow device · Paper / Monochrome</button><button id="krnlTheme" hidden>Follow KRNL</button><p id="krnlNote" hidden>In KRNL, open Settings → App connections → ODMT and enable Sync theme. Only the preset name is shared.</p><div id="choices"></div></dialog><main>
 <p id="warning" hidden></p>
 <div class="row top"><h1>Business mileage</h1><div class="actions"><div class="period"><button id="prev" aria-label="Previous month" data-icon="left"></button><button id="pickPeriod" aria-label="Reporting period" aria-haspopup="dialog"></button><select hidden id="period" aria-label="Reporting period"></select><button id="next" aria-label="Next month" data-icon="right"></button></div><button class="primary" id="add" data-icon="plus">Log trip</button></div></div>
 <section id="gps" class="row" hidden>
@@ -591,22 +593,34 @@ function paintAero(d=new Date()){
 document.addEventListener('visibilitychange',()=>paintAero())
 setInterval(()=>paintAero(),60000)
 const deviceScheme=matchMedia('(prefers-color-scheme: dark)')
-let followDevice=false
-function refreshDeviceTheme(){if(followDevice)chooseTheme('device')}
+let followDevice=false,followKrnl=false
+const canFollowKrnl=typeof phone?.krnlTheme==='function'
+$('krnlTheme').hidden=!canFollowKrnl
+$('krnlTheme').onclick=()=>chooseTheme('krnl',true)
+function refreshKrnlTheme(){if(followKrnl)chooseTheme('krnl')}
+function refreshDeviceTheme(){if(followDevice)chooseTheme('device');else refreshKrnlTheme()}
 deviceScheme.addEventListener('change',refreshDeviceTheme)
 $('deviceTheme').onclick=()=>{chooseTheme('device',true);$('appearance').close()}
 function chooseTheme(name,persist){
+ followKrnl=canFollowKrnl&&name==='krnl'
  followDevice=!name||name==='device'
- if(followDevice)name=(phone?.darkMode?.()??deviceScheme.matches)?'Monochrome':'Paper'
+ const shared=followKrnl?phone.krnlTheme():''
+ const received=themeNames.includes(shared)
+ $('krnlTheme').setAttribute('aria-pressed',followKrnl)
+ $('krnlTheme').textContent=followKrnl?'Follow KRNL · '+(received?shared:'Waiting for sync'):'Follow KRNL'
+ $('krnlNote').hidden=!followKrnl||received
+ if(followKrnl&&received)name=shared
+ else if(followDevice||followKrnl)name=(phone?.darkMode?.()??deviceScheme.matches)?'Monochrome':'Paper'
  else if(!themeNames.includes(name)&&name!=='Classic')name='EVA-UI'
  $('deviceTheme').setAttribute('aria-pressed',followDevice)
  if(name==='Classic')delete document.body.dataset.theme
  else document.body.dataset.theme=name
  paintAero()
  syncBars()
- for(const b of $('choices').children)b.setAttribute('aria-pressed',!followDevice&&b.textContent===name)
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',!followKrnl&&!followDevice&&b.textContent===name)
  if(persist){
-  if(followDevice)name='device'
+  if(followKrnl)name='krnl'
+  else if(followDevice)name='device'
   try{if(phone)phone.setTheme(name);else localStorage.setItem('odmt.theme',name)}catch{}
  }
 }
