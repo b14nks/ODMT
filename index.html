@@ -333,7 +333,7 @@ let data=[],raw=null,period=month(),editing=null,visible=[]
 const phone=window.Phone
 const themeNames=["Paper","Nothing","EVA-UI","Frost","Phosphor","Amber","Blueprint","Sakura","Midnight","Monochrome","Solaris","Industrial","Ocean","Bonsai","Vapor","Oxide","EVA-UI Modern","EVA-UI Mono","Gameboy","Frutiger Aero"]
 // A continuous, high resolution version of the mountain scene for Aero.
-function drawAero(ctx,night,phase,lunar){
+function drawAero(ctx,night,phase,lunar,frame=0){
  const gradient=(y,h,...colors)=>{
   const g=ctx.createLinearGradient(0,y,0,h)
   colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
@@ -363,8 +363,11 @@ function drawAero(ctx,night,phase,lunar){
   for(let i=0;i<16;i++){ctx.rotate(Math.PI/8);fill('M-1 6L0 29L1 6','#ffffff38')}
   ctx.restore()
  }
+ // Keep clouds in the sky pass, behind the landscape and glass bubbles.
+ // The opaque sky above replaces the entire previous frame.
+ const drift=frame>0&&frame<29?2.5*Math.sin(Math.PI*frame/29):0
  function cloud(a,b,s){
-  ctx.save();ctx.translate(a,b);ctx.scale(s,s)
+  ctx.save();ctx.translate(a+drift*s,b);ctx.scale(s,s)
   fill('M-28 0 Q-23 -4 -18 -3 Q-15 -10 -8 -7 C-5 -17 7 -17 9 -8 Q17 -11 20 -4 Q28 -5 31 0Z',gradient(-14,1,night?'#76b5da':'#ffffff','#e4ffff00'))
   ctx.restore()
  }
@@ -401,7 +404,8 @@ function paintAero(d=new Date()){
  const turns=(+d-Date.UTC(2000,0,6,18,14))/(29.530588853*86400000)
  canvas.dataset.sky=night?'moon':'sun'
  ctx.setTransform(canvas.width/240,0,0,canvas.height/60,0,0)
- drawAero(ctx,night,phase,turns-Math.floor(turns))
+ // As in KRNL with weather off, offline redraws always use the resting frame.
+ drawAero(ctx,night,phase,turns-Math.floor(turns),0)
 }
 document.addEventListener('visibilitychange',()=>paintAero())
 setInterval(()=>paintAero(),60000)

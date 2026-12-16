@@ -10,9 +10,11 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
-## Frutiger Aero in 1.4
+## Frutiger Aero in 1.4.1
 
 Tap the half-circle theme button and choose **Frutiger Aero**. The mountain and lake scene follows the phone’s local clock, with an approximate moon phase at night. It uses no location or weather lookup. The theme stays selected when you reopen ODMT.
+
+Version 1.4.1 shares the cloud drawing routine from [KRNL 1.23.2](https://github.com/b14nks/KRNL/releases/tag/v1.23.2). ODMT uses its still frame for the offline sky. Run `node tests/aero-clouds.cjs` alongside the theme tests to check day and night redraws.
 
 ![Daytime mileage, nighttime tracking and GPS trip review with sample data](ODMT-Aero-Preview.png)
 
