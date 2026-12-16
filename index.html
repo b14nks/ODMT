@@ -138,6 +138,105 @@ body[data-theme] button.danger{color:var(--accent)}
 .toolbar .search{flex:1}
 #csv{flex:none}
 @media(max-width:650px){[data-theme] .themedArt circle{transform:translate(468px,80px) scale(.58,1) translate(-468px,-80px)}}
+/* Frutiger Aero — palette, materials and landscape adapted from KRNL. */
+[data-theme="Frutiger Aero"]{--bg:#d9f7ff;--panel:#effdff;--fg:#063458;--muted:#305873;--accent:#005b99;--secondary:#29610e;--line:#97c8db;--radius:18px;color-scheme:light}
+#aeroSky{display:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette){
+ --glass:linear-gradient(177deg,#fffffffa 0%,#effdffeb 43%,#cbf1ffdf 44%,#eefffcf0 100%);
+ --rim:inset 0 1px 1px white,inset 0 -2px 4px #008bd136,0 2px 5px #006cb52a;
+ --aqua:linear-gradient(#e2fbff,#58cdfa 46%,#0081cd 49%,#00aae9 79%,#5eeaff);
+ --lime:linear-gradient(#faffdf,#c0f64c 46%,#86d514 49%,#b8f735);
+ --bubble:radial-gradient(ellipse at 36% 20%,white 0%,#ffffffb3 8%,transparent 17%),radial-gradient(circle at 50% 50%,transparent 36%,#9cebff7a 58%,#efffff 65%,#46bae585 68%,transparent 71%);
+ font-family:"Segoe UI",Roboto,Arial,sans-serif;
+ min-height:100vh;isolation:isolate;background:var(--bg)
+}
+body[data-theme="Frutiger Aero"]:not(.customPalette):before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 89% 6%,#fff 0%,#ffffff90 1%,transparent 13%),
+ radial-gradient(ellipse 105% 34% at 16% 11%,#ffffffb5 0%,#ffffff22 54%,transparent 55%),
+ radial-gradient(ellipse 170% 31% at 95% 104%,#baf35f 0%,#c6ff674a 47%,#fff9 48%,transparent 50%),
+ linear-gradient(165deg,#6dccfa,#c3f7ff 23%,#54c3f6 51%,#9aeafa 78%,#ddffc3)
+}
+body[data-theme="Frutiger Aero"]:not(.customPalette) header{background:none;border:0}
+body[data-theme="Frutiger Aero"]:not(.customPalette) main{display:flex;flex-direction:column;gap:12px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(.top,.panel,#gps){margin:0}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(.brand,.period,.panel,:where(#gps),dialog,button,:where(#all),.grid .plain){
+ border:1px solid white;box-shadow:var(--rim);background:var(--bg) var(--glass);color:var(--fg);border-radius:18px
+}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(.brand,button,:where(#all),.grid .plain,.period){border-radius:32px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .brand{font-size:19px;letter-spacing:-.7px;padding:4px 13px 4px 5px;gap:6px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .brand svg{width:30px;height:30px;background:var(--aqua);border-radius:50%;border:1px solid #057bab;box-shadow:var(--rim)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .brand rect{fill:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .brand path{fill:#063458}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .brand path:last-child{fill:white}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .top h1{font-size:clamp(18px,5.5vw,26px);letter-spacing:-.6px;text-shadow:0 1px white}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .top{gap:8px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .period select{background:transparent;color:var(--fg);padding-block:7px;border:none;box-shadow:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .period button{background:none;box-shadow:none;border:none;padding:8px 14px;color:var(--accent)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .hero{padding:0;background:none;border:0;overflow:visible;order:1}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .hero .scene{display:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .stats{text-align:center;padding:2px 0 12px;background:var(--bubble) left 8% top 36%/42px 42px no-repeat,var(--bubble) right 9% top 10%/30px 30px no-repeat,var(--bubble) right 16% top 54%/14px 14px no-repeat}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .label{text-transform:none;font-size:14px;letter-spacing:.1px;color:var(--fg)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .big{font:700 clamp(42px,14vw,72px)/1.1 "Segoe UI",Roboto,Arial,sans-serif;color:#064c86;text-shadow:0 1px 0 white,0 3px 5px #006fa52e;letter-spacing:-.06em;margin:0 0 6px;overflow-wrap:anywhere}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .big small{font-weight:600;font-size:.44em}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .metrics{justify-content:center;font-size:14px;gap:17px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .metrics b{color:var(--fg);font-size:16px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .metrics span+span{padding-left:17px;border-color:#619cb7}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #aeroSky{display:block;width:100%;height:auto;aspect-ratio:4;border:1px solid white;border-radius:18px;box-shadow:var(--rim)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps{order:2;padding:12px 14px;gap:9px;background:var(--bg) var(--glass);border:1px solid white}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps p{margin:0;color:var(--muted)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps strong{font-size:18px;color:#064c86}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps strong:before{content:"";display:inline-block;vertical-align:-1px;background:var(--aqua);width:14px;height:14px;border:1px solid #057bab;box-shadow:var(--rim);border-radius:50%;margin-right:8px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps[data-state=active] strong:before{background:var(--lime);border-color:#548b05}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(button.primary,#track){background:var(--lime);color:#154308;border:1px solid #58870a;box-shadow:var(--rim);padding:10px 17px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #track{font-size:16px;min-height:46px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps[data-state=active] #track{background:linear-gradient(#fff7e8,#ffbc91 46%,#ff905c 49%,#ffd6a2);color:#65200d;border-color:#b64c20}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #track:before{content:"";border-left:10px solid currentColor;border-block:7px solid transparent}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #gps[data-state=active] #track:before{width:12px;height:12px;border:none;background:currentColor;border-radius:2px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #discard,body[data-theme="Frutiger Aero"]:not(.customPalette) .plain.danger{color:#932810;background:#fff1e8;border:1px solid #c66d54}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .panel{order:3}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .toolbar{padding:14px 16px;gap:10px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(input,select,.search){background:#faffff;border:1px solid #78aec7;box-shadow:inset 0 2px 4px #0079aa20;border-radius:12px;color:var(--fg)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .search input{background:transparent;border:0;box-shadow:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette) input::placeholder{color:#4a6b7f}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .grid{background:#effdffb8;border-top:1px solid var(--line)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .grid.head{background:#caf0fa;color:var(--muted)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .grid>span:nth-child(4) b{color:#064c86;font-size:16px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(.grid .plain,dialog [data-close].plain){padding:9px;border:1px solid white;box-shadow:var(--rim);background:var(--glass);color:var(--accent)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .grid .actions{gap:6px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) footer{order:4;color:var(--fg);margin:0 auto 20px}
+body[data-theme="Frutiger Aero"]:not(.customPalette) dialog::backdrop{background:#05355275}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :is(dialog,dialog form){min-width:0}
+body[data-theme="Frutiger Aero"]:not(.customPalette) dialog{background-color:#effdff;max-height:92dvh}
+body[data-theme="Frutiger Aero"]:not(.customPalette) dialog :is(input,select){max-width:100%}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #choices button{min-height:44px;border-radius:14px;background:var(--bg);color:var(--fg);border-color:var(--line);transition:none}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #choices button[aria-pressed=true]{background:var(--lime);color:#154308;outline-color:#548b05}
+body[data-theme="Frutiger Aero"]:not(.customPalette) #choices button[data-theme=Classic]{background:#ffedd8}
+body[data-theme="Frutiger Aero"]:not(.customPalette) .empty>svg{background:var(--aqua);color:#05304b}
+body[data-theme="Frutiger Aero"]:not(.customPalette) button:active{filter:brightness(.94)}
+body[data-theme="Frutiger Aero"]:not(.customPalette) :focus-visible{outline:2px solid #063458}
+@media(max-width:760px){
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .top #add{padding:8px 12px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .grid:not(.head){padding:12px 15px;gap:5px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) form{gap:11px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .period select{width:0}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .end{gap:6px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .end button{padding:10px}
+}
+@media(min-width:761px){
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .hero{display:grid;grid-template-columns:40% 60%;align-items:center}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .stats{background:none}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .big{font-size:clamp(44px,6vw,66px)}
+}
+@media(max-width:360px){
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .two{gap:6px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) dialog{padding:12px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .end button{padding:8px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .metrics{font-size:12px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) .toolbar{padding:12px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) #gps strong{font-size:16px}
+ body[data-theme="Frutiger Aero"]:not(.customPalette) #choices{gap:6px}
+}
 </style>
 <body>
 <header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and restore" title="Backup and restore" data-icon="folder">Backup & restore</button></div></nav></header>
@@ -176,6 +275,7 @@ body[data-theme] button.danger{color:var(--accent)}
 <path fill="#102c39" d="M518 195Q629 193 760 133V232H627Z"/><g fill="#102c39"><use href="#grove" transform="translate(705 95) scale(1.6)"/></g>
 <g class="themedArt" display="none" fill="none" stroke="currentColor" stroke-width="4"><path d="M0 188L120 92L178 143L306 36L447 164L534 88L588 129L689 46L765 115M0 220L110 151L164 192L271 126L344 165L405 141M487 190L601 140L669 174L760 128"/><circle cx="468" cy="80" r="39" fill="var(--accent)" stroke="none"/><path d="M115 232L415 165H460L690 232M422 171L410 178M395 187L369 202M350 214L320 232" stroke="var(--accent)" stroke-width="7"/></g></svg>
 <div class="stats"><div class="label">Total business miles</div><div class="big"><span id="miles">0.0</span> <small>mi</small></div><div class="metrics"><span id="trips"></span><span id="days"></span></div></div>
+<canvas id="aeroSky" width="1440" height="360" aria-hidden="true"></canvas>
 </section>
 <section class="panel"><div class="row toolbar"><h2>Trip log</h2><div class="actions"><div class="search" data-icon="search"><input id="query" type="search" placeholder="Search trips" aria-label="Search trips"></div><button id="csv" data-icon="download">Export CSV</button></div></div>
 <div class="grid head"><span>Date</span><span>Route</span><span>Business purpose</span><span>Miles</span></div>
@@ -231,11 +331,85 @@ function report(rows){
 }
 let data=[],raw=null,period=month(),editing=null,visible=[]
 const phone=window.Phone
-const themeNames=["Paper","Nothing","EVA-UI","Frost","Phosphor","Amber","Blueprint","Sakura","Midnight","Monochrome","Solaris","Industrial","Ocean","Bonsai","Vapor","Oxide","EVA-UI Modern","EVA-UI Mono","Gameboy"]
+const themeNames=["Paper","Nothing","EVA-UI","Frost","Phosphor","Amber","Blueprint","Sakura","Midnight","Monochrome","Solaris","Industrial","Ocean","Bonsai","Vapor","Oxide","EVA-UI Modern","EVA-UI Mono","Gameboy","Frutiger Aero"]
+// A continuous, high resolution version of the mountain scene for Aero.
+function drawAero(ctx,night,phase,lunar){
+ const gradient=(y,h,...colors)=>{
+  const g=ctx.createLinearGradient(0,y,0,h)
+  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
+  return g
+ }
+ const fill=(path,c)=>{ctx.fillStyle=c;ctx.fill(new Path2D(path))}
+ const circle=(x,y,r,c)=>{
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill()
+ }
+ const sky=night?['#061451','#175ab4','#51d8ed']:['#0074dc','#21caff','#eafff6']
+ ctx.fillStyle=gradient(0,41,...sky);ctx.fillRect(0,0,240,60)
+ const x=20+200*phase,y=30-16*Math.sin(Math.PI*phase)
+ const halo=ctx.createRadialGradient(x,y,5,x,y,39)
+ halo.addColorStop(0,night?'#afffffbb':'#ffffdc');halo.addColorStop(1,'#ffffff00')
+ circle(x,y,39,halo)
+ if(night){
+  for(let i=0;i<60;i++)circle(i*73%240,i*i*7%29,.15+i%4*.07,'#ffffffce')
+  circle(x,y,8,'#244e99')
+  const edge=Math.cos(2*Math.PI*lunar)
+  for(let j=-8;j<8;j+=.25){
+   const w=Math.sqrt(64-j*j)
+   ctx.fillStyle='#ffffec';ctx.fillRect(x+(lunar<.5?edge*w:-w),y+j,w*(1-edge),.3)
+  }
+ }else{
+  circle(x,y,7,'#ffffec')
+  ctx.save();ctx.translate(x,y)
+  for(let i=0;i<16;i++){ctx.rotate(Math.PI/8);fill('M-1 6L0 29L1 6','#ffffff38')}
+  ctx.restore()
+ }
+ function cloud(a,b,s){
+  ctx.save();ctx.translate(a,b);ctx.scale(s,s)
+  fill('M-28 0 Q-23 -4 -18 -3 Q-15 -10 -8 -7 C-5 -17 7 -17 9 -8 Q17 -11 20 -4 Q28 -5 31 0Z',gradient(-14,1,night?'#76b5da':'#ffffff','#e4ffff00'))
+  ctx.restore()
+ }
+ cloud(19,23,.86);cloud(59,28,.55);cloud(185,24,1.15);cloud(229,18,.6)
+ fill('M0 37 Q24 22 59 32 L87 22 L97 26 L111 21 L148 34 Q177 16 204 27 L231 17 L240 22 V60H0Z',gradient(21,41,night?'#2846a1':'#60becc','#b7f8ef'))
+ fill('M0 40 Q54 30 117 36 Q168 30 240 34 V60H0Z',gradient(34,59,'#c5ffff','#09bef1','#007dca'))
+ ctx.fillStyle='#ffffff70'
+ for(let i=0;i<68;i++)ctx.fillRect((17*i)%240,36+17*i%23,2+i%11,.3)
+ fill('M0 30 Q42 22 105 39 Q70 37 0 52Z',gradient(27,47,'#edf95e','#6abc13','#148530'))
+ fill('M240 22 C184 22 185 43 112 46 Q209 43 240 60Z',gradient(23,50,'#ddff46','#73cc12','#16833e'))
+ fill('M0 37 C47 32 83 56 171 60 H0Z',gradient(37,60,'#e1ff3b','#81d600','#279509'))
+ fill('M240 37 Q225 51 136 60 H240Z',gradient(44,60,'#eaff5d','#99db00','#30a800'))
+ for(let i=0;i<115;i++){
+  const a=i*17%76,h=2+(i*7%17)*(1-a/76)
+  fill('M'+a+' 60q-1 -'+(h*.75)+' -'+(h*.46)+' -'+h+'q4 4 4 '+h+'Z',i%3?'#338e0b98':'#e2ff45c4')
+ }
+ if(night){ctx.fillStyle=gradient(22,60,'#14218a00','#052267ae');ctx.fillRect(0,22,240,38)}
+ for(const [a,b,r] of [[204,17,10],[219,29,4],[186,7,2.2],[34,33,5],[26,19,2.2],[14,44,3.5]]){
+  const g=ctx.createRadialGradient(a-r*.16,b-r*.2,r*.36,a,b,r)
+  g.addColorStop(0,'#ffffff08');g.addColorStop(.75,'#98fbff77');g.addColorStop(.91,'#1874b970');g.addColorStop(1,'#ffffffed')
+  circle(a,b,r,g)
+  ctx.save();ctx.translate(a,b);ctx.scale(r,r)
+  fill('M-.79 -.36 Q-.29 -1.2 .56 -.62 Q-.2 -.72 -.79 -.36','#fff')
+  fill('M-.46 .7 Q.47 .94 .79 .14 Q.5 1.13 -.46 .7','#fff')
+  circle(-.59,-.18,.11,'white');ctx.restore()
+ }
+}
+// Use KRNL's offline clock and lunar cycle. No location or network lookup.
+function paintAero(d=new Date()){
+ if(document.body.dataset.theme!=='Frutiger Aero'||document.body.classList.contains('customPalette')||document.hidden)return
+ const canvas=$('aeroSky'),ctx=canvas.getContext('2d')
+ const minutes=d.getHours()*60+d.getMinutes(),night=minutes<360||minutes>=1080
+ const phase=((minutes+360)%720)/720
+ const turns=(+d-Date.UTC(2000,0,6,18,14))/(29.530588853*86400000)
+ canvas.dataset.sky=night?'moon':'sun'
+ ctx.setTransform(canvas.width/240,0,0,canvas.height/60,0,0)
+ drawAero(ctx,night,phase,turns-Math.floor(turns))
+}
+document.addEventListener('visibilitychange',()=>paintAero())
+setInterval(()=>paintAero(),60000)
 function chooseTheme(name,persist){
  if(!themeNames.includes(name)&&name!=='Classic')name='EVA-UI'
  if(name==='Classic')delete document.body.dataset.theme
  else document.body.dataset.theme=name
+ paintAero()
  for(const b of $('choices').children)b.setAttribute('aria-pressed',b.textContent===name)
  if(persist){
   try{if(phone)phone.setTheme(name);else localStorage.setItem('odmt.theme',name)}catch{}

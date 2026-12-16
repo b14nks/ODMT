@@ -10,9 +10,17 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
+## Frutiger Aero in 1.4
+
+Tap the half-circle theme button and choose **Frutiger Aero**. The mountain and lake scene follows the phone’s local clock, with an approximate moon phase at night. It uses no location or weather lookup. The theme stays selected when you reopen ODMT.
+
+![Daytime mileage, nighttime tracking and GPS trip review with sample data](ODMT-Aero-Preview.png)
+
+[Theme picker and backup preview](ODMT-Aero-Settings.png) · [KRNL design reference](https://github.com/b14nks/KRNL/tree/v1.22.1)
+
 ## KRNL widget
 
-Install ODMT 1.3 and [KRNL](https://github.com/b14nks/KRNL) 1.15 or newer in the same Android profile. In KRNL, open **Settings → App connections → ODMT**, enable **Trip widget** and approve the Android widget prompt if shown.
+Install ODMT and a [KRNL release with ODMT support](https://github.com/b14nks/KRNL/releases/latest) in the same Android profile. In KRNL, open **Settings → App connections → ODMT**, enable **Trip widget** and approve the Android widget prompt if shown.
 
 The widget follows KRNL’s theme. It shows saved mileage for the month when idle and distance and GPS status while tracking. After stopping, tap **Review trip** to save or discard the draft. Removing the widget leaves an active trip running.
 
@@ -39,4 +47,4 @@ Run PowerShell 7 on Windows. Place these dependencies under the ignored `.tools`
 
 Run `./build.ps1` from the project root. It runs the mileage and widget-total tests, builds the APK, signs it and verifies the signature. The first build creates a local key and a Windows user-protected password file. Keep both private. A self-signed build cannot update an installation signed by a different key.
 
-For the optional theme preview test, install Node.js and Chrome or Edge on Windows, run `npm install --no-save --package-lock=false playwright-core@1.66.0`, then run `node tests/preview.cjs`. This regenerates the app and icon previews.
+For the optional theme preview test, install Node.js and Chrome or Edge on Windows, run `npm install --no-save --package-lock=false playwright-core@1.66.0`, then run `node tests/preview.cjs`. This regenerates the app and icon previews. Run `node tests/aero.cjs` with Chrome installed to check the Aero theme and simulated trip controls.
