@@ -18,14 +18,14 @@ import org.json.*;
 public class Home extends TripAccess {
     private WebView web;
     private final SharedPreferences.OnSharedPreferenceChangeListener themes=(prefs,key)->{
-        if(KrnlThemeReceiver.LAST.equals(key))refreshKrnl();
+        if(KrnlThemeReceiver.LAST.equals(key)||KrnlLandscapeReceiver.LAST.equals(key))refreshKrnl();
     };
     private void refreshKrnl(){
         if(ready&&visible&&!isDestroyed())web.evaluateJavascript("refreshKrnlTheme()",null);
     }
-    private void follow(boolean enabled){
+    private void follow(Class<? extends BroadcastReceiver> receiver,boolean enabled){
         PackageManager pm=getPackageManager();
-        ComponentName component=new ComponentName(this,KrnlThemeReceiver.class);
+        ComponentName component=new ComponentName(this,receiver);
         int target=enabled?PackageManager.COMPONENT_ENABLED_STATE_ENABLED:PackageManager.COMPONENT_ENABLED_STATE_DEFAULT;
         if(pm.getComponentEnabledSetting(component)!=target)
             pm.setComponentEnabledSetting(component,target,PackageManager.DONT_KILL_APP);
@@ -122,7 +122,8 @@ public class Home extends TripAccess {
         reviewRequested=saved==null&&TripWidget.REVIEW.equals(getIntent().getAction());
         drive=getSharedPreferences("odmt_drive",MODE_PRIVATE);
         book=getSharedPreferences("odmt",MODE_PRIVATE);
-        follow(KrnlThemeReceiver.MODE.equals(book.getString("theme","device")));
+        follow(KrnlLandscapeReceiver.class,book.getBoolean(KrnlLandscapeReceiver.FOLLOW,false));
+        follow(KrnlThemeReceiver.class,KrnlThemeReceiver.MODE.equals(book.getString("theme","device")));
         book.registerOnSharedPreferenceChangeListener(themes);
         web=new WebView(this);
         edgeLayout();
@@ -172,13 +173,22 @@ public class Home extends TripAccess {
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         }
         @JavascriptInterface public String theme(){return book.getString("theme","device");}
+        @JavascriptInterface public String krnlLandscape(){
+            return book.getBoolean(KrnlLandscapeReceiver.FOLLOW,false)?book.getString(KrnlLandscapeReceiver.LAST,"waiting"):"";
+        }
+        @JavascriptInterface public void followLandscape(boolean enabled){
+            SharedPreferences.Editor edit=book.edit().putBoolean(KrnlLandscapeReceiver.FOLLOW,enabled);
+            if(!enabled)edit.remove(KrnlLandscapeReceiver.LAST);
+            edit.apply();
+            follow(KrnlLandscapeReceiver.class,enabled);
+        }
         @JavascriptInterface public String krnlTheme(){return book.getString(KrnlThemeReceiver.LAST,"");}
         @JavascriptInterface public void setTheme(String name){
             boolean enabled=KrnlThemeReceiver.MODE.equals(name);
             SharedPreferences.Editor edit=book.edit().putString("theme",name);
             if(!enabled)edit.remove(KrnlThemeReceiver.LAST);
             edit.apply();
-            follow(enabled);
+            follow(KrnlThemeReceiver.class,enabled);
         }
         @JavascriptInterface public String read(){return book.getString("trips",null);}
         @JavascriptInterface public boolean write(String data){boolean ok=book.edit().putString("trips",data).commit();if(ok)handler.post(()->TripWidget.refresh(Home.this));return ok;}
