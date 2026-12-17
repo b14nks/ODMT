@@ -34,7 +34,7 @@ Run `node tests/edge.cjs` with the preview test dependencies to check portrait a
 
 ## Device theme
 
-New installations use Paper in Android light mode and Monochrome in dark mode. Tap the half-circle theme button to select a fixed preset or **Follow device**. Existing selections stay in place.
+New installations use Paper in Android light mode and Monochrome in dark mode. Tap the half-circle theme button to select a fixed preset or **Follow device**. Existing selections stay in place. In 1.7.1, missing or unrecognized settings and the default trip widget also follow the device colors. KRNL can still apply its own widget colors.
 
 ## Frutiger Aero
 

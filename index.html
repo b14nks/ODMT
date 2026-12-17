@@ -841,7 +841,7 @@ deviceScheme.addEventListener('change',refreshDeviceTheme)
 $('deviceTheme').onclick=()=>{chooseTheme('device',true);$('appearance').close()}
 function chooseTheme(name,persist){
  followKrnl=canFollowKrnl&&name==='krnl'
- followDevice=!name||name==='device'
+ followDevice=!followKrnl&&name!=='Classic'&&!themeNames.includes(name)
  const shared=followKrnl?phone.krnlTheme():''
  const received=themeNames.includes(shared)
  $('krnlTheme').setAttribute('aria-pressed',followKrnl)
@@ -849,7 +849,6 @@ function chooseTheme(name,persist){
  $('krnlNote').hidden=!followKrnl||received
  if(followKrnl&&received)name=shared
  else if(followDevice||followKrnl)name=(phone?.darkMode?.()??deviceScheme.matches)?'Monochrome':'Paper'
- else if(!themeNames.includes(name)&&name!=='Classic')name='EVA-UI'
  $('deviceTheme').setAttribute('aria-pressed',followDevice)
  if(name==='Classic')delete document.body.dataset.theme
  else document.body.dataset.theme=name

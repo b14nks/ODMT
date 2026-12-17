@@ -1,16 +1,16 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
  android:id="@+id/trip_root" android:layout_width="match_parent" android:layout_height="match_parent"
- android:orientation="horizontal" android:gravity="center_vertical" android:background="#090c0d"
+ android:orientation="horizontal" android:gravity="center_vertical" android:background="@color/widget_bg"
  android:paddingLeft="12dp" android:paddingRight="8dp">
  <LinearLayout android:id="@+id/trip_open" android:layout_width="0dp" android:layout_weight="1"
   android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingRight="6dp">
   <TextView android:id="@+id/trip_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-   android:fontFamily="monospace" android:textStyle="bold" android:textColor="#78ffce" android:textSize="12sp"
+   android:fontFamily="monospace" android:textStyle="bold" android:textColor="@color/widget_secondary" android:textSize="12sp"
    android:text="ODMT" android:maxLines="1" android:ellipsize="end"/>
   <TextView android:id="@+id/trip_miles" android:layout_width="match_parent" android:layout_height="wrap_content"
-   android:textSize="20sp" android:textStyle="bold" android:textColor="#ffefcf" android:maxLines="1" android:ellipsize="end"/>
+   android:textSize="20sp" android:textStyle="bold" android:textColor="@color/widget_fg" android:maxLines="1" android:ellipsize="end"/>
  </LinearLayout>
  <TextView android:id="@+id/trip_action" android:layout_width="wrap_content" android:layout_height="48dp"
-  android:gravity="center" android:paddingLeft="14dp" android:paddingRight="14dp" android:background="#ff702e"
-  android:textColor="#090c0d" android:textStyle="bold" android:textSize="14sp" android:text="Open ODMT"/>
+  android:gravity="center" android:paddingLeft="14dp" android:paddingRight="14dp" android:background="@color/widget_accent"
+  android:textColor="@color/widget_bg" android:textStyle="bold" android:textSize="14sp" android:text="Open ODMT"/>
 </LinearLayout>
