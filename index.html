@@ -291,10 +291,20 @@ body[data-landscape] #aeroSky{image-rendering:pixelated}
 body[data-theme="Frutiger Aero"][data-landscape="MOUNTAINS"] #aeroSky{image-rendering:auto}
 body[data-landscape="NONE"] #aeroSky{display:none!important}
 body[data-landscape="NONE"] .hero{grid-template-columns:1fr!important}
+#privacy{border-top:1px solid var(--line);padding-top:14px}
+#privateRecents{width:100%;justify-content:space-between;gap:10px;text-align:left}
+#privateRecents strong{padding:3px 9px;border-radius:var(--radius,8px);background:var(--panel,#edf1f2);color:var(--fg,#172f3c)}
+#privateRecents[aria-checked=true]{outline:2px solid var(--accent);outline-offset:-3px}
+#privacyNote{margin-top:9px}
+#back p,#vault p{line-height:1.45}
+#back .fields,#vaultForm{grid-template-columns:minmax(0,1fr);gap:12px}
+#back button,#vault button{white-space:normal}
+#vault .end{flex-wrap:wrap}
+#vaultStatus{font-weight:600;color:inherit}
 </style>
 <body>
 <div id="viewport">
-<header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and restore" title="Backup and restore" data-icon="folder">Backup & restore</button></div></nav></header>
+<header><nav><div class="brand"><svg viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#090c0d"/><path fill="#ffefd4" d="M79.83 38.8A30 30 0 1 1 65.24 26.18L61.12 36.39A19 19 0 1 0 70.36 44.37Z"/><path fill="#ff702e" d="M69 28.02A30 30 0 0 1 78.27 36.37L69.37 42.83A19 19 0 0 0 63.5 37.55Z M52.5 43H55.5L56 48H52ZM51.6 51H56.4L57 58H51ZM50.5 62H57.5L58.3 70H49.7Z"/></svg>ODMT</div><div class="actions"><button id="themeOpen" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3A9 9 0 0 0 12 21Z"/></svg></button><button id="backup" aria-label="Backup and privacy" title="Backup and privacy" data-icon="folder">Backup & privacy</button></div></nav></header>
 <dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><button id="deviceTheme">Follow device · Paper / Monochrome</button><button id="krnlTheme" hidden>Follow KRNL</button><p id="krnlNote" hidden>In KRNL, open Settings → App connections → ODMT and enable Sync theme. Only the preset name is shared.</p><button id="followScene" hidden aria-pressed="false">Follow KRNL landscape</button><p id="sceneNote" hidden>In KRNL, open Settings → App connections → ODMT and enable Share landscape. Only the landscape name is shared.</p><div id="choices"></div></dialog><main>
 <p id="warning" hidden></p>
 <div class="row top"><h1>Business mileage</h1><div class="actions"><div class="period"><button id="prev" aria-label="Previous month" data-icon="left"></button><button id="pickPeriod" aria-label="Reporting period" aria-haspopup="dialog"></button><select hidden id="period" aria-label="Reporting period"></select><button id="next" aria-label="Next month" data-icon="right"></button></div><button class="primary" id="add" data-icon="plus">Log trip</button></div></div>
@@ -350,9 +360,24 @@ body[data-landscape="NONE"] .hero{grid-template-columns:1fr!important}
 <p id="calc" aria-live="polite"></p>
 <div class="actions end"><button class="danger plain" type="button" id="remove">Delete</button><button type="button" data-close>Cancel</button><button class="primary">Save trip</button></div>
 </form></dialog>
-<dialog id="back"><div class="fields"><div class="row"><h2>Backup & restore</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
-<p>Save all trips before clearing data, uninstalling, or changing devices. Keep this unencrypted file in a private folder.</p><button id="save" class="primary" data-icon="download">Download backup</button>
-<button id="restoreFile" data-icon="folder">Restore backup</button><input type="file" id="file" accept=".json" hidden><p>Restoring adds missing trips and keeps existing records with the same ID.</p></div></dialog>
+<dialog id="back" aria-labelledby="backupTitle"><div class="fields">
+<div class="row"><h2 id="backupTitle">Backup & privacy</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
+<p>Protect all saved trips with a password. CSV reports remain unencrypted.</p>
+<button id="save" class="primary" data-icon="download">Create encrypted backup</button>
+<button id="restoreFile" data-icon="folder">Restore backup</button><input type="file" id="file" accept=".odmt,.json" hidden>
+<p>Restore an encrypted backup or an older JSON file. Only missing trips are added.</p>
+<div id="privacy" hidden>
+<button id="privateRecents" role="switch" aria-checked="false" aria-describedby="privacyNote"><span>Hide in recent apps</span><strong aria-hidden="true">Off</strong></button>
+<p id="privacyNote">Hide the ODMT preview in the app switcher. Your home screen widget stays visible.</p>
+</div></div></dialog>
+<dialog id="vault" aria-labelledby="vaultTitle"><form id="vaultForm" autocomplete="off" novalidate>
+<h2 id="vaultTitle">Encrypt backup</h2>
+<p id="vaultHelp">Use at least 12 characters. ODMT cannot recover a forgotten password.</p>
+<label>Password<input id="pass" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="vaultHelp"></label>
+<label id="repeatLabel">Confirm password<input id="repeatPass" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
+<p id="vaultStatus" role="status" hidden></p>
+<div class="actions end"><button type="button" data-close>Cancel</button><button id="unlock" class="primary">Encrypt & save</button></div>
+</form></dialog>
 <dialog id="picker" aria-labelledby="menuTitle"><div class="row"><h2 id="menuTitle"></h2><button data-close data-icon="close" class="plain" aria-label="Close"></button></div><div id="menuItems"></div></dialog>
 <dialog id="messageBox" aria-labelledby="messageText"><h2 id="messageText"></h2><div class="actions end"><button id="messageCancel" data-close>Cancel</button><button id="messageOK" class="primary">OK</button></div></dialog>
 <script>
@@ -406,7 +431,7 @@ function syncBars(){
  phone?.icons?.(dark(bar==='transparent'?bg:bar),dark(bg))
 }
 function dismissMenu(){
- const active=['messageBox','picker','editor','back','appearance'].map($).find(d=>d.open)
+ const active=['messageBox','vault','picker','editor','back','appearance'].map($).find(d=>d.open)
  if(!active)return false
  active.close()
  return true
@@ -965,14 +990,117 @@ function download(name,content,type){
 }
 $('csv').onclick=()=>download('ODMT-'+(period||'all')+($('query').value?'-filtered':'')+'.csv','\uFEFF'+report(visible),'text/csv;charset=utf-8')
 $('backup').onclick=()=>$('back').showModal()
-$('save').onclick=()=>download('ODMT-'+today()+'.json',JSON.stringify(data,null,2),'application/json')
+const privateToggle=$('privateRecents')
+function renderPrivacy(hide){
+ privateToggle.setAttribute('aria-checked',String(hide))
+ privateToggle.querySelector('strong').textContent=hide?'On':'Off'
+}
+if(typeof phone?.privateRecents==='function'){
+ $('privacy').hidden=false
+ if(!phone.recentsOnly())$('privacyNote').textContent='On this Android version, hiding the preview also blocks screenshots and screen sharing of ODMT. The widget stays visible.'
+ renderPrivacy(phone.privateRecents())
+ privateToggle.onclick=()=>{
+  const hide=privateToggle.getAttribute('aria-checked')!=='true'
+  if(phone.setPrivateRecents(hide))renderPrivacy(hide)
+  else messageBox('Could not save this setting.')
+ }
+}
+// Version 1 fixes the KDF cost. The authenticated header contains the version,
+// 16 random salt bytes and a 12-byte GCM nonce. Files are portable UTF-8 text.
+const backupVersion='ODMT1:',maxBackup=16*1024*1024
+async function transformBackup(password,sealed,records){
+ const encoder=new TextEncoder(),prefix=encoder.encode(backupVersion)
+ const header=new Uint8Array(prefix.length+28)
+ header.set(prefix)
+ let payload
+ if(sealed){
+  if(!sealed.startsWith(backupVersion)||sealed.length>maxBackup)throw Error()
+  const bytes=Uint8Array.from(atob(sealed.slice(prefix.length)),c=>c.charCodeAt(0))
+  if(bytes.length<=44)throw Error()
+  header.set(bytes.subarray(0,28),prefix.length)
+  payload=bytes.subarray(28)
+ }else{
+  crypto.getRandomValues(header.subarray(prefix.length))
+  payload=encoder.encode(JSON.stringify(records))
+  if(prefix.length+4*Math.ceil((payload.length+44)/3)>maxBackup)throw RangeError()
+ }
+ const secret=encoder.encode(password)
+ try{
+  const base=await crypto.subtle.importKey('raw',secret,'PBKDF2',false,['deriveKey'])
+  const method=sealed?'decrypt':'encrypt'
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:header.subarray(prefix.length,-12),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,[method])
+  const result=new Uint8Array(await crypto.subtle[method]({name:'AES-GCM',iv:header.subarray(-12),additionalData:header,tagLength:128},key,payload))
+  if(sealed){
+   try{return new TextDecoder('utf-8',{fatal:true}).decode(result)}
+   finally{result.fill(0)}
+  }
+  let binary=String.fromCharCode(...header.subarray(prefix.length))
+  for(let i=0;i<result.length;i+=8192)binary+=String.fromCharCode(...result.subarray(i,i+8192))
+  return backupVersion+btoa(binary)
+ }finally{secret.fill(0);payload.fill(0)}
+}
+const vault=$('vault'),vaultForm=$('vaultForm')
+let pendingBackup=null,attempt=0
+function vaultStatus(text){
+ $('vaultStatus').textContent=text
+ $('vaultStatus').hidden=!text
+}
+function openVault(sealed=null){
+ if(!globalThis.crypto?.subtle)return messageBox('Encryption is unavailable. Update Android System WebView before using encrypted backups.')
+ pendingBackup=sealed
+ attempt++
+ vaultForm.reset()
+ vaultStatus('')
+ $('unlock').disabled=false
+ $('vaultTitle').textContent=sealed?'Unlock backup':'Encrypt backup'
+ $('vaultHelp').textContent=sealed?'Enter the password used to create this backup.':'Use at least 12 characters. ODMT cannot recover a forgotten password.'
+ $('repeatLabel').hidden=!!sealed
+ $('unlock').textContent=sealed?'Unlock':'Encrypt & save'
+ vault.showModal()
+}
+vault.addEventListener('close',()=>{attempt++;pendingBackup=null;vaultForm.reset();vaultStatus('')})
+$('save').onclick=()=>openVault()
+async function restoreTrips(text){
+ const ids=new Set(data.map(t=>t.id)),extra=parse(text).filter(t=>!ids.has(t.id))
+ if(!extra.length){messageBox('No new trips in this backup.');return}
+ if(await messageBox('Add '+extra.length+(extra.length===1?' trip':' trips')+' from this backup?','Restore')&&commit([...data,...extra])){$('back').close();show('')}
+}
+vaultForm.onsubmit=async e=>{
+ e.preventDefault()
+ if($('unlock').disabled)return
+ const pass=$('pass').value,sealed=pendingBackup
+ if(!sealed&&Array.from(pass.trim()).length<12)return vaultStatus('Use at least 12 characters, excluding spaces at either end.')
+ if(!sealed&&pass!==$('repeatPass').value)return vaultStatus('Passwords do not match.')
+ if(!pass)return vaultStatus('Enter your password.')
+ const id=++attempt
+ $('unlock').disabled=true
+ vaultStatus(sealed?'Unlocking…':'Encrypting…')
+ vaultForm.reset()
+ try{
+  const result=await transformBackup(pass,sealed,data)
+  if(!vault.open||attempt!==id)return
+  if(sealed){
+   parse(result)
+   vault.close()
+   await restoreTrips(result)
+  }else{
+   download('ODMT-'+today()+'.odmt',result,'application/octet-stream')
+   vault.close()
+  }
+ }catch(err){
+  if(vault.open&&id===attempt)vaultStatus(sealed?'Wrong password or damaged backup. No trips changed.':err instanceof RangeError?'Backup exceeds the 16 MiB file limit.':'Could not encrypt the backup. No file was created.')
+ }finally{if(id===attempt)$('unlock').disabled=false}
+}
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  e.target.value=''
+ if(file.size>maxBackup)return messageBox('Choose a backup no larger than 16 MiB.')
  try{
- const ids=new Set(data.map(t=>t.id)),extra=parse(await file.text()).filter(t=>!ids.has(t.id))
- if(!extra.length){messageBox('No new trips in this backup.');return}
- if(await messageBox('Add '+extra.length+' trips from this backup?','Restore')&&commit([...data,...extra])){$('back').close();show('')}
+  const text=await file.text()
+  if(!$('back').open)return
+  if(text.startsWith(backupVersion))openVault(text)
+  else if(/^\s*\[/.test(text)&&!file.name.toLowerCase().endsWith('.odmt'))await restoreTrips(text)
+  else throw Error()
  }catch{messageBox('This file could not be read as an ODMT backup.')}
 }
 let tracking='idle',tripDate='',total='',notice=''

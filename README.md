@@ -60,7 +60,19 @@ The widget follows KRNL’s theme. It shows saved mileage for the month when idl
 
 ODMT requests no internet or always-on location permission and requires no account or Google Play Services. It calculates distance on the phone without saving GPS coordinates. It keeps a local trip draft, saved entries and settings. Entered place names and client information are part of the log.
 
-Use **Export CSV** for the filtered trip list or **Backup & restore** for a full JSON copy of saved trips. These files are unencrypted. Store them privately and back up before uninstalling or clearing app data.
+### Encrypted backups in ODMT 1.7
+
+Open the folder icon → **Backup & privacy → Create encrypted backup**. Choose a unique passphrase of at least 12 characters and keep it in a password manager. ODMT does not store the password and cannot recover it. Save the resulting **.odmt** file somewhere accessible before uninstalling or clearing data. Backups include saved trips only. Finish and save active trips first.
+
+Use **Restore backup** to open an encrypted file on another device or import an older JSON backup. ODMT asks before adding missing trips and keeps existing entries with matching IDs. The file limit is 16 MiB. A compatible Android WebView with Web Crypto is required for encrypted backups.
+
+Version 1 files contain the ASCII prefix ODMT1 followed by a colon and Base64 of the 16-byte random salt, 12-byte random nonce, ciphertext and 16-byte authentication tag. PBKDF2-HMAC-SHA256 derives a 256-bit key from the exact UTF-8 password with 600,000 iterations. AES-256-GCM authenticates the prefix including the colon, salt and nonce as additional data. The plaintext is a UTF-8 JSON array of saved trips.
+
+**Export CSV** still produces a readable report of the filtered trip list. CSV reports and old JSON backups remain unencrypted. Store them privately. Backup encryption does not change the app's local trip storage.
+
+### Recent apps
+
+**Backup & privacy → Hide in recent apps** is off by default. When enabled, ODMT covers the live view as it loses focus. Android may show the ODMT logo or a blank task card. On Android 13 and later, regular screenshots remain available when using ODMT. On Android 8–12, enabling this protection also blocks screenshots and screen sharing of the app. The widget and tracking notification are unchanged. This setting does not lock the app.
 
 ## Build on Windows
 

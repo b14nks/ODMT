@@ -17,6 +17,16 @@ import org.json.*;
 
 public class Home extends TripAccess {
     private WebView web;
+    private View privacyCover;
+    private boolean hidePreview;
+    // Overview can show a live activity even with saved task snapshots disabled.
+    private void updateCover(){
+        if(privacyCover!=null)privacyCover.setVisibility(hidePreview&&(!visible||!hasWindowFocus())?View.VISIBLE:View.GONE);
+    }
+    @Override public void onWindowFocusChanged(boolean focused){
+        super.onWindowFocusChanged(focused);
+        updateCover();
+    }
     private final SharedPreferences.OnSharedPreferenceChangeListener themes=(prefs,key)->{
         if(KrnlThemeReceiver.LAST.equals(key)||KrnlLandscapeReceiver.LAST.equals(key))refreshKrnl();
     };
@@ -70,6 +80,14 @@ public class Home extends TripAccess {
         systemIcons();
         FrameLayout frame=new FrameLayout(this);
         frame.addView(web,new FrameLayout.LayoutParams(-1,-1));
+        FrameLayout cover=new FrameLayout(this);
+        cover.setBackgroundColor(0xff090c0d);
+        android.widget.ImageView logo=new android.widget.ImageView(this);
+        logo.setImageResource(R.drawable.odmt);
+        cover.addView(logo,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
+        privacyCover=cover;
+        frame.addView(cover,new FrameLayout.LayoutParams(-1,-1));
+        updateCover();
         // Draw the background through both bars. Only the HTML controls and
         // dialogs are inset. The keyboard still resizes the actual WebView.
         frame.setOnApplyWindowInsetsListener((v,in)->{
@@ -117,11 +135,20 @@ public class Home extends TripAccess {
             handler.postDelayed(this,1000);
         }
     };
+    private static final String PRIVATE_RECENTS="privateRecents";
+    private void applyPrivacy(boolean hide){
+        hidePreview=hide;
+        updateCover();
+        if(Build.VERSION.SDK_INT>=33)setRecentsScreenshotEnabled(!hide);
+        else if(hide)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
     public void onCreate(Bundle saved){
         super.onCreate(saved);
         reviewRequested=saved==null&&TripWidget.REVIEW.equals(getIntent().getAction());
         drive=getSharedPreferences("odmt_drive",MODE_PRIVATE);
         book=getSharedPreferences("odmt",MODE_PRIVATE);
+        applyPrivacy(book.getBoolean(PRIVATE_RECENTS,false));
         follow(KrnlLandscapeReceiver.class,book.getBoolean(KrnlLandscapeReceiver.FOLLOW,false));
         follow(KrnlThemeReceiver.class,KrnlThemeReceiver.MODE.equals(book.getString("theme","device")));
         book.registerOnSharedPreferenceChangeListener(themes);
@@ -158,8 +185,8 @@ public class Home extends TripAccess {
         super.onNewIntent(intent);
         reviewRequested=TripWidget.REVIEW.equals(intent.getAction());
     }
-    protected void onResume(){TripWidget.refresh(this);super.onResume();visible=true;refreshKrnl();update.run();}
-    protected void onPause(){visible=false;handler.removeCallbacks(update);super.onPause();}
+    protected void onResume(){TripWidget.refresh(this);super.onResume();visible=true;updateCover();refreshKrnl();update.run();}
+    protected void onPause(){visible=false;updateCover();handler.removeCallbacks(update);super.onPause();}
     protected void onDestroy(){book.unregisterOnSharedPreferenceChangeListener(themes);web.destroy();super.onDestroy();}
     public void onBackPressed(){
         web.evaluateJavascript("dismissMenu()",v->{if(!"true".equals(v))moveTaskToBack(true);});
@@ -167,6 +194,13 @@ public class Home extends TripAccess {
     public final class Bridge {
         @JavascriptInterface public void icons(boolean topDark,boolean bottomDark){
             runOnUiThread(()->{darkTop=topDark;darkBottom=bottomDark;systemIcons();});
+        }
+        @JavascriptInterface public boolean privateRecents(){return book.getBoolean(PRIVATE_RECENTS,false);}
+        @JavascriptInterface public boolean recentsOnly(){return Build.VERSION.SDK_INT>=33;}
+        @JavascriptInterface public boolean setPrivateRecents(boolean hide){
+            if(!book.edit().putBoolean(PRIVATE_RECENTS,hide).commit())return false;
+            runOnUiThread(()->applyPrivacy(hide));
+            return true;
         }
         @JavascriptInterface public boolean darkMode(){
             return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
@@ -199,7 +233,7 @@ public class Home extends TripAccess {
             runOnUiThread(()->{
                 export=data.getBytes(StandardCharsets.UTF_8);
                 try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType(name.endsWith(".csv")?"text/csv":"application/json").putExtra(Intent.EXTRA_TITLE,name),3);}
+                    .setType(name.endsWith(".csv")?"text/csv":"application/octet-stream").putExtra(Intent.EXTRA_TITLE,name),3);}
                 catch(Exception e){export=null;message("File picker unavailable.");}
             });
         }
