@@ -10,6 +10,8 @@ public class TripTotalTest {
         }
         rows.put(new JSONObject().put("date","2027-01-01").put("mode","manual").put("distance","10"));
         assert TripTotal.month(rows.toString(),"2026-12")==39.55;
+        JSONObject book=new JSONObject().put("version",1).put("trips",rows).put("routes",rows);
+        assert TripTotal.month(book.toString(),"2026-12")==39.55;
         assert TripTotal.month(rows.toString(),"2027-01")==10;
         assert TripTotal.month(rows.toString(),"2026-01")==0;
         assert Double.isNaN(TripTotal.month("broken","2026-12"));

@@ -5,7 +5,7 @@ final class TripTotal {
     static double month(String json,String month){
         long hundredths=0;
         try{
-            JSONArray rows=new JSONArray(json);
+            JSONArray rows=json.trim().startsWith("{")?new JSONObject(json).getJSONArray("trips"):new JSONArray(json);
             for(int i=0;i<rows.length();i++){
                 JSONObject t=rows.getJSONObject(i);
                 if(!t.getString("date").startsWith(month+"-"))continue;

@@ -275,8 +275,8 @@ body[data-theme="Frutiger Aero"] dialog::backdrop{background:#05355251}
 .suggestions:empty{display:none}
 .suggestions{display:flex;gap:4px;overflow:auto}
 .suggestions button{padding:6px 9px;flex:none;max-width:100%;font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#round{appearance:none;display:grid;place-content:center;border-radius:5px;padding:0;border:1px solid currentColor}
-#round:checked:before{content:'✓';font-weight:bold;color:var(--fg,var(--ink))}
+.check input[type=checkbox]{appearance:none;display:grid;place-content:center;border-radius:5px;padding:0;border:1px solid currentColor}
+.check input[type=checkbox]:checked:before{content:'✓';font-weight:bold;color:var(--fg,var(--ink))}
 @media(max-width:370px){#picker{padding:11px}.monthNav{font-size:14px;gap:4px}.monthNav input{width:62px}.pickerTrigger{font-size:13px;padding:8px 6px}}
 #krnlNote{margin:0 0 12px;font-size:13px}
 #krnlTheme[aria-pressed=true]{font-weight:bold}
@@ -375,6 +375,44 @@ body .panel .toolbar{justify-content:space-between;padding:2px 14px;gap:4px}
 body:not([data-theme]) #gps .plain:hover{background:#ffffff12}
 #settingsList button{width:100%}
 #gps[data-phase=weak] #live:before{border-radius:1px;transform:rotate(45deg)}
+/* Client and route shortcuts */
+#quickLog{display:flex;align-items:center;gap:4px}
+#quickLog button{flex:1;padding:8px;white-space:nowrap;min-height:48px}
+#quickLog #add{flex:1.35}
+#quickLog #savedOpen{border-left:1px solid var(--line)}
+#savedOpen:before{content:'★'}
+body:not([data-theme]) #savedOpen{color:white}
+#library,#savedEditor{padding:18px}
+#library #tabs{gap:6px;margin:12px 0}
+#library button,#savedEditor button,#editor .shortcut,#form .end button{min-height:48px}
+#library #tabs button{padding:8px}
+#tabs button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px;font-weight:800}
+#library .search input{min-height:44px;flex:1;width:0}
+#library #newSaved{width:100%;margin-top:14px}
+#savedRows{margin-top:10px;max-height:40vh;overflow:auto;overscroll-behavior:contain}
+#savedRows p{padding:12px 0;line-height:1.5}
+.savedRow{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:6px 0}
+#savedRows .useSaved{display:grid;gap:4px;flex:1;text-align:left;justify-content:stretch;grid-template-columns:minmax(0,1fr);padding:8px 4px;box-shadow:none;background:transparent;color:var(--fg,var(--ink));border:0}
+#savedRows .useSaved>*{overflow-wrap:anywhere}
+#savedRows .useSaved small{font-weight:400;color:var(--muted);font-size:13px}
+#savedRows .useSaved b{font-size:16px}
+.savedRow .changeSaved{width:48px;flex:none}
+#savedForm{gap:12px}
+#routeFields p{margin:0;line-height:1.4}
+#routeFields .check{min-height:42px}
+#editor #form{gap:12px}
+#form .shortcuts,#form .locations{display:grid;align-items:start;gap:6px}
+#form .shortcuts{grid-template-columns:1fr 1fr}
+#form .shortcut{padding:6px 4px;font-size:13px}
+#form .locations{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)}
+#form #swap{margin-top:21px;width:48px;padding:0;font-size:21px}
+#form .purposeLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+#form .purposeLine .shortcut{margin-top:21px;padding:6px 10px}
+#form .saveOptions{display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+#form .saveOptions label{min-height:44px;flex:auto;font-size:13px}
+#form .check{min-height:40px}
+#form input:not([type=checkbox]),#savedForm input:not([type=checkbox]){min-height:46px;padding:9px}
+@media(max-width:370px){#editor,#library,#savedEditor{padding:12px}#quickLog button{font-size:13px;padding:5px}#form .two{gap:6px}#form .shortcut{font-size:12px}}
 </style>
 <body>
 <div id="viewport">
@@ -384,9 +422,10 @@ body:not([data-theme]) #gps .plain:hover{background:#ffffff12}
 <button data-page="appearance"><span>Appearance<small id="lookName">Theme and landscape</small></span></button>
 <button data-page="gpsOptions"><span>GPS tracking<small>Accuracy, location and notifications</small></span></button>
 <button data-page="tripOptions"><span>Trip preferences<small>Display units and starting point</small></span></button>
+<button id="savedSettings"><span>Saved clients & routes<small>Manage quick entry shortcuts</small></span></button>
 <button data-page="connections"><span>App connections<small>KRNL theme and landscape</small></span></button>
 <button data-page="back" id="backup"><span>Backup & privacy<small>Encryption and recent apps</small></span></button>
-<button data-page="about"><span>About ODMT<small>Version 1.8 · Offline mileage log</small></span></button>
+<button data-page="about"><span>About ODMT<small>Version 1.9 · Offline mileage log</small></span></button>
 </div></dialog>
 <dialog id="gpsOptions"><div class="fields"><div class="row"><h2>GPS tracking</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
 <p>Start a trip before leaving. Wait for a GPS fix. ODMT uses readings accurate to within 25 metres and warns you after 12 seconds without a fix.</p>
@@ -401,7 +440,7 @@ body:not([data-theme]) #gps .plain:hover{background:#ffffff12}
 <dialog id="connections"><div class="fields"><div class="row"><h2>App connections</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
 <b>KRNL</b><p>Choose what to follow, then enable sharing in KRNL under Settings → App connections → ODMT.</p>
 <button id="syncTheme"></button><button id="syncScene"></button><p id="syncHelp">Switching off theme sync restores Follow device. The trip widget works independently.</p></div></dialog>
-<dialog id="about"><div class="fields"><div class="row"><h2>ODMT 1.8</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="about"><div class="fields"><div class="row"><h2>ODMT 1.9</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
 <p>Offline business mileage log. No account or network access required.</p><p>Source and releases</p><b style="overflow-wrap:anywhere">github.com/b14nks/ODMT</b><p>Landscape artwork adapted from KRNL and Zero Hour.</p></div></dialog>
 <dialog id="appearance"><div class="row"><h2>Theme</h2><button class="plain" aria-label="Close" data-close data-icon="close"></button></div><button id="deviceTheme">Follow device · Paper / Monochrome</button><button id="krnlTheme" hidden>Follow KRNL</button><p id="krnlNote" hidden>In KRNL, open Settings → App connections → ODMT and enable Sync theme. Only the preset name is shared.</p><button id="followScene" hidden aria-pressed="false">Follow KRNL landscape</button><p id="sceneNote" hidden>In KRNL, open Settings → App connections → ODMT and enable Share landscape. Only the landscape name is shared.</p><div id="choices"></div></dialog><main>
 <p id="warning" hidden></p>
@@ -439,32 +478,51 @@ body:not([data-theme]) #gps .plain:hover{background:#ffffff12}
 <section id="gps" hidden>
 <div id="gpsInfo"><div class="row"><strong id="live" role="status"></strong><span id="elapsed"></span></div>
 <div class="row" id="readout"><b id="tripMiles"></b><span id="accuracy"></span></div><p id="signal"></p></div>
-<div id="gpsControls"><button class="primary" id="track"></button><button id="discard" hidden>Discard trip</button><button class="plain" id="add" data-icon="plus">Log manually</button></div>
+<div id="gpsControls"><button class="primary" id="track"></button><button id="discard" hidden>Discard trip</button><div id="quickLog"><button class="plain" id="add" data-icon="plus">Log manually</button><button id="savedOpen" class="plain" aria-label="Saved clients and favorite routes">Saved</button></div></div>
 </section>
 <section class="panel"><div class="row toolbar"><h2>Trip log</h2><button class="plain" id="csv" data-icon="download">Export CSV</button></div>
 <div class="search" data-icon="search"><input id="query" type="search" placeholder="Search trips" aria-label="Search trips"></div>
 <div id="log"></div></section>
 <footer><span id="storage">Saved in this browser on this device. Back up regularly.</span><button class="plain" id="all">View all trips</button></footer>
 </main></div>
+<dialog id="library" aria-labelledby="libTitle">
+<div class="row"><h2 id="libTitle">Clients & routes</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
+<div class="two" id="tabs"><button id="routeTab">★ Routes</button><button id="clientTab">Clients</button></div>
+<div class="search" data-icon="search"><input type="search" id="findSaved" aria-label="Search saved items" placeholder="Search routes"></div>
+<div id="savedRows"></div>
+<button id="newSaved" class="primary" data-icon="plus">New route</button>
+</dialog>
+<dialog id="savedEditor" aria-labelledby="savedTitle"><form id="savedForm" autocomplete="off" novalidate>
+<div class="row"><h2 id="savedTitle"></h2><button type="button" class="plain" data-close data-icon="close" aria-label="Close"></button></div>
+<label id="routeNameLabel">Route name<input id="routeName" maxlength="120" placeholder="e.g. Studio visits"></label>
+<label><span id="clientLabel">Client</span><input id="savedClient" maxlength="160" placeholder="Client name"></label>
+<label id="savedFromLabel">From<input id="savedFrom" maxlength="250" placeholder="Starting point"></label>
+<label><span id="toLabel">To</span><input id="savedTo" maxlength="250" placeholder="Client site"></label>
+<label>Usual purpose (optional)<input id="savedPurpose" maxlength="300" placeholder="e.g. Site visit"></label>
+<div id="routeFields"><label>Total miles (optional)<input id="savedMiles" type="number" min=".01" max="999999" step=".01" inputmode="decimal" placeholder="Enter each time"></label>
+<label class="check"><input type="checkbox" id="savedRound">Round trip</label><p>Include the return journey in the total. ODMT won’t double it.</p></div>
+<div class="actions end"><button type="button" class="plain danger" id="deleteSaved">Delete</button><button type="button" data-close>Cancel</button><button class="primary" id="saveItem">Save</button></div>
+</form></dialog>
 <dialog id="editor"><form id="form" autocomplete="off">
 <div class="row"><h2 id="title">Log trip</h2><button class="plain" type="button" aria-label="Close" data-close data-icon="close"></button></div>
+<div class="shortcuts"><button class="shortcut" type="button" id="chooseClient">Saved clients</button><button class="shortcut" type="button" id="chooseRoute">★ Routes</button></div>
 <div class="two"><label>Date<button class="pickerTrigger" id="pickDate" type="button" aria-haspopup="dialog"></button><input id="date" type="hidden" min="1900-01-01" max="9999-12-31"></label><label>Client (optional)<input id="client" placeholder="Client name" maxlength="160"></label></div>
-<div class="two"><label>From<input required id="origin" placeholder="Office" maxlength="250"></label><label>To<input required id="dest" placeholder="Client site" maxlength="250"></label></div>
-<datalist id="clients"></datalist><datalist id="places"></datalist><datalist id="purposes"></datalist>
-<label>Business purpose<input id="purpose" required placeholder="e.g. Project kickoff meeting" maxlength="300"></label>
+<div class="locations"><label>From<input required id="origin" placeholder="Office" maxlength="250"></label><button type="button" id="swap" class="shortcut" aria-label="Swap origin and destination">⇄</button><label>To<input required id="dest" placeholder="Client site" maxlength="250"></label></div>
+<div class="purposeLine"><label>Business purpose<input id="purpose" required placeholder="e.g. Project kickoff meeting" maxlength="300"></label><button class="shortcut" id="recent" type="button">Recent</button></div>
 <label>Distance entry<button id="pickMode" class="pickerTrigger" type="button" aria-haspopup="dialog"></button><select hidden id="mode"><option value="manual">One-way miles</option><option value="total">Total trip miles</option><option value="odo">Odometer readings</option></select></label>
 <div id="manual" class="fields"><label><span id="distanceLabel">Distance (mi)</span><input id="distance" type="number" step=".01" min=".01" max="999999" inputmode="decimal" placeholder="0.0"></label></div>
 <div id="odo" class="two" hidden><label>Start (mi)<input id="start" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label><label>End (mi)<input id="finish" type="number" step=".01" min="0" max="9999999" inputmode="decimal"></label></div>
 <label class="check"><input id="round" type="checkbox">Round trip</label>
 <p id="calc" aria-live="polite"></p>
+<div class="saveOptions"><label class="check"><input type="checkbox" id="keepClient">Save client</label><label class="check"><input type="checkbox" id="keepRoute">Favorite route</label></div>
 <div class="actions end"><button class="danger plain" type="button" id="remove">Delete</button><button type="button" data-close>Cancel</button><button class="primary">Save trip</button></div>
 </form></dialog>
 <dialog id="back" aria-labelledby="backupTitle"><div class="fields">
 <div class="row"><h2 id="backupTitle">Backup & privacy</h2><button class="plain" data-close data-icon="close" aria-label="Close"></button></div>
-<p>Protect all saved trips with a password. CSV reports remain unencrypted.</p>
+<p>Protect trips, clients and favorite routes with a password. CSV reports remain unencrypted.</p>
 <button id="save" class="primary" data-icon="download">Create encrypted backup</button>
 <button id="restoreFile" data-icon="folder">Restore backup</button><input type="file" id="file" accept=".odmt,.json" hidden>
-<p>Restore an encrypted backup or an older JSON file. Only missing trips are added.</p>
+<p>Restore an encrypted backup or an older JSON file. Only missing records are added. Backups with clients or routes require ODMT 1.9 or later.</p>
 <div id="privacy" hidden>
 <button id="privateRecents" role="switch" aria-checked="false" aria-describedby="privacyNote"><span>Hide in recent apps</span><strong aria-hidden="true">Off</strong></button>
 <p id="privacyNote">Hide the ODMT preview in the app switcher. Your home screen widget stays visible.</p>
@@ -498,10 +556,26 @@ function valid(t){
  /^\d{4}-\d\d-\d\d$/.test(t.date)&&t.date>='1900-01-01'&&isFinite(Date.parse(t.date))&&new Date(t.date).toISOString().startsWith(t.date)&&
  t.origin.trim()&&t.dest.trim()&&t.purpose.trim()&&miles(t)>0&&(['manual','total'].includes(t.mode)?num(t.distance,999999):t.mode==='odo'&&num(t.start,9999999)&&num(t.finish,9999999))
 }
+const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+let clientsList=[],routesList=[]
+function records(trips=data,clients=clientsList,routes=routesList){
+ return clients.length||routes.length?{version:1,trips,clients,routes}:trips
+}
+function validSaved(item,route){
+ const text=(k,n)=>typeof item[k]==='string'&&item[k].length<=n
+ return !!item&&text('id',80)&&!!item.id&&text('client',160)&&text('dest',250)&&text('purpose',300)&&
+ (route?text('name',120)&&!!item.name.trim()&&text('origin',250)&&!!item.origin.trim()&&!!item.dest.trim()&&
+ typeof item.round==='boolean'&&text('distance',32)&&(item.distance===''||(+item.distance>0&&+item.distance<=999999&&cents(item.distance)/100===+item.distance)):
+ !!item.client.trim())
+}
 function parse(raw){
- let list=JSON.parse(raw)
- if(!Array.isArray(list)||!list.every(valid)||new Set(list.map(t=>t.id)).size!==list.length)throw Error()
- return list
+ const obj=JSON.parse(raw)
+ const book=Array.isArray(obj)?{trips:obj,clients:[],routes:[]}:obj
+ if(!Array.isArray(obj)&&obj?.version!==1)throw Error()
+ for(const [list,check] of [[book.trips,valid],[book.clients,c=>validSaved(c,false)],[book.routes,r=>validSaved(r,true)]]){
+  if(!Array.isArray(list)||!list.every(check)||new Set(list.map(t=>t.id)).size!==list.length)throw Error()
+ }
+ return book
 }
 function selectTrips(list,p,q){
  return list.filter(t=>t.date.startsWith(p)&&[t.origin,t.dest,t.client,t.purpose,t.date].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date))
@@ -530,7 +604,7 @@ function syncBars(){
  phone?.icons?.(dark(bar==='transparent'?bg:bar),dark(bg))
 }
 function dismissMenu(){
- const active=['messageBox','vault','picker','editor','back','appearance','settings','tripOptions','connections','gpsOptions','about'].map($).find(d=>d.open)
+ const active=['messageBox','vault','picker','savedEditor','library','editor','back','appearance','settings','tripOptions','connections','gpsOptions','about'].map($).find(d=>d.open)
  if(!active)return false
  active.close()
  return true
@@ -621,7 +695,7 @@ $('pickDate').onclick=()=>{
  }
  draw();box.showModal();content.scrollTop=0
 }
-for(const [field,list] of [['client','clients'],['origin','places'],['dest','places'],['purpose','purposes']]){
+for(const field of ['client','origin','dest','purpose']){
  const input=$(field)
  const wrap=document.createElement('div')
  wrap.className='suggestions'
@@ -629,11 +703,21 @@ for(const [field,list] of [['client','clients'],['origin','places'],['dest','pla
  const suggest=()=>{
   const term=input.value.trim().toLowerCase()
   wrap.replaceChildren()
-  for(const option of Array.from($(list).options).filter(o=>o.value!==input.value&&o.value.toLowerCase().includes(term)).slice(0,4)){
+  if(!term)return
+  const places=field==='origin'||field==='dest'
+  const matches=new Set()
+  for(const row of [...clientsList,...routesList,...data]){
+   for(const value of places?[row.origin,row.dest]:[row[field]]){
+    if(value&&value!==input.value&&value.toLowerCase().includes(term))matches.add(value)
+    if(matches.size===4)break
+   }
+   if(matches.size===4)break
+  }
+  for(const value of matches){
    const b=document.createElement('button')
-   b.type='button';b.textContent=option.value
+   b.type='button';b.textContent=value
    b.onmousedown=e=>e.preventDefault()
-   b.onclick=e=>{e.preventDefault();input.value=option.value;wrap.replaceChildren();input.focus()}
+   b.onclick=e=>{e.preventDefault();input.value=value;input.focus();wrap.replaceChildren()}
    wrap.append(b)
   }
  }
@@ -974,15 +1058,15 @@ $('themeOpen').onclick=()=>$('appearance').showModal()
 try{chooseTheme(phone?phone.theme():localStorage.getItem('odmt.theme'))}catch{chooseTheme('device')}
 const saved=()=>phone?phone.read():localStorage.getItem(key)
 if(phone)$('storage').textContent='Saved on this phone only. Back up regularly.'
-try{raw=saved();data=parse(raw??'[]')}
+try{raw=saved();({trips:data,clients:clientsList,routes:routesList}=parse(raw??'[]'))}
 catch{ $('warning').hidden=false;$('warning').textContent='Cannot read trip storage. Saving is disabled. Check browser storage permissions or use another browser.' }
-function commit(list){
+function commit(list,clients=clientsList,routes=routesList){
  if(!$('warning').hidden){messageBox('Storage unavailable. Your changes could not be saved.');return false}
  try{
  if(saved()!==raw){messageBox('Trips changed. Reload before saving.');return false}
- const json=JSON.stringify(list)
+ const json=JSON.stringify(records(list,clients,routes))
  if(phone){if(!phone.write(json))throw Error()}else localStorage.setItem(key,json)
- raw=json;data=list;return true
+ raw=json;data=list;clientsList=clients;routesList=routes;return true
  }catch{messageBox('Unable to save. Check available browser storage.');return false}
 }
 function offset(p,n){let d=new Date(p+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)}
@@ -1064,6 +1148,124 @@ function calculate(){
  }
 }
 let draft=false
+let routeTab=true,selectedId=null
+function openLibrary(routes){
+ routeTab=routes
+ $('findSaved').value=''
+ drawSaved()
+ $('library').showModal()
+ $('library').scrollTop=0
+}
+function drawSaved(){
+ const term=$('findSaved').value.trim().toLowerCase()
+ const rows=$('savedRows')
+ rows.replaceChildren()
+ $('routeTab').setAttribute('aria-pressed',routeTab)
+ $('clientTab').setAttribute('aria-pressed',!routeTab)
+ $('findSaved').placeholder=routeTab?'Search favorite routes':'Search clients'
+ $('newSaved').lastChild.textContent=routeTab?'New route':'New client'
+ const list=routeTab?routesList:clientsList
+ const title=item=>routeTab?item.name:item.client
+ for(const item of [...list].sort((a,b)=>title(a).localeCompare(title(b)))){
+  const detail=routeTab?item.origin+(item.round?' ↔ ':' → ')+item.dest:item.dest
+  const info=[routeTab?item.client:'',item.purpose,routeTab&&item.distance?fmt(displayDistance(+item.distance))+' '+unit():''].filter(Boolean).join(' · ')
+  if(![title(item),detail,info].join(' ').toLowerCase().includes(term))continue
+  const row=document.createElement('div')
+  row.className='savedRow'
+  row.innerHTML='<button class="useSaved"><b></b></button><button class="plain changeSaved">'+icon('edit')+'</button>'
+  const [use,change]=row.children
+  use.firstChild.textContent=title(item)
+  for(const text of [detail,info])if(text){
+   const line=document.createElement('small');line.textContent=text;use.append(line)
+  }
+  change.setAttribute('aria-label','Edit '+title(item))
+  change.onclick=()=>editSaved(item)
+  use.onclick=()=>{
+   $('library').close()
+   if(!$('editor').open)openTrip()
+   if(routeTab){
+    $('origin').value=item.origin
+    if(!editing)$('round').checked=item.round
+    $('client').value=item.client
+    $('purpose').value=item.purpose
+    if(!draft&&!editing){
+     $('mode').value='total'
+     $('distance').value=item.distance
+     $('start').value=$('finish').value=''
+    }
+   }else{
+    $('client').value=item.client
+    if(item.purpose)$('purpose').value=item.purpose
+   }
+   if(item.dest)$('dest').value=item.dest
+   $('keepRoute').checked=$('keepClient').checked=false
+   calculate()
+  }
+  rows.append(row)
+ }
+ if(!rows.childElementCount){
+  const p=document.createElement('p')
+  p.textContent=term?'No matches. Try another name.':routeTab?'Save a regular drive here or mark a trip as a favorite when logging it.':'Save a client and their usual destination to fill in your next trip.'
+  rows.append(p)
+ }
+ rows.scrollTop=0
+}
+function editSaved(item){
+ selectedId=item?.id
+ $('savedForm').reset()
+ $('savedTitle').textContent=(item?'Edit ':'New ')+(routeTab?'favorite route':'client')
+ $('deleteSaved').hidden=!item
+ for(const id of ['routeNameLabel','savedFromLabel','routeFields'])$(id).hidden=!routeTab
+ $('savedFrom').required=$('routeName').required=$('savedTo').required=routeTab
+ $('savedClient').required=!routeTab
+ $('clientLabel').textContent=routeTab?'Client (optional)':'Client name'
+ $('toLabel').textContent=routeTab?'To':'Usual destination (optional)'
+ $('savedMiles').disabled=!routeTab
+ $('savedClient').value=item?.client||''
+ $('savedTo').value=item?.dest||''
+ $('savedPurpose').value=item?.purpose||''
+ $('routeName').value=item?.name||''
+ $('savedMiles').value=item?.distance||''
+ $('savedFrom').value=item?.origin||prefs.origin||''
+ $('savedRound').checked=!!item?.round
+ $('savedEditor').showModal()
+ $('savedEditor').scrollTop=0
+}
+function updateSaved(item){
+ const list=routeTab?routesList:clientsList
+ const next=item?selectedId?list.map(r=>r.id===selectedId?item:r):[item,...list]:list.filter(r=>r.id!==selectedId)
+ if(!commit(data,routeTab?clientsList:next,routeTab?next:routesList))return
+ $('savedEditor').close()
+ $('findSaved').value=''
+ drawSaved()
+}
+$('savedForm').onsubmit=e=>{
+ e.preventDefault()
+ if(!$('savedForm').checkValidity())return messageBox(routeTab?'Enter a route name, starting point and destination. If included, total miles must be positive with up to two decimals.':'Enter a client name.')
+ const item={id:selectedId||uid(),client:$('savedClient').value.trim(),dest:$('savedTo').value.trim(),purpose:$('savedPurpose').value.trim()}
+ if(routeTab)Object.assign(item,{name:$('routeName').value.trim(),origin:$('savedFrom').value.trim(),distance:$('savedMiles').value,round:$('savedRound').checked})
+ if(!validSaved(item,routeTab))return messageBox('Check the name and required fields.')
+ updateSaved(item)
+}
+$('deleteSaved').onclick=async()=>{
+ if(await messageBox('Delete this saved '+(routeTab?'route':'client')+'? Logged trips will stay unchanged.','Delete'))updateSaved(null)
+}
+$('newSaved').onclick=()=>editSaved()
+$('findSaved').oninput=drawSaved
+for(const tab of ['routeTab','clientTab'])$(tab).onclick=()=>{routeTab=tab==='routeTab';$('findSaved').value='';drawSaved()}
+$('savedOpen').onclick=()=>openLibrary(!!routesList.length||!clientsList.length)
+$('savedSettings').onclick=()=>{$('settings').close();$('savedOpen').click()}
+$('chooseRoute').onclick=()=>openLibrary(true)
+$('chooseClient').onclick=()=>openLibrary(false)
+$('swap').onclick=()=>{
+ const start=$('origin').value
+ $('origin').value=$('dest').value
+ $('dest').value=start
+}
+$('recent').onclick=()=>{
+ const recent=[...new Set([...data].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>t.purpose))].slice(0,12)
+ optionsMenu('Recent purposes',recent.map(text=>[text,text]),$('purpose').value,v=>{$('purpose').value=v})
+}
 function openTrip(t,repeat=false){
  draft=false
  $('round').disabled=false
@@ -1072,23 +1274,34 @@ function openTrip(t,repeat=false){
  $('title').textContent=editing?'Edit trip':repeat?'Repeat trip':'Log trip'
  $('remove').hidden=!editing
  $('form').reset()
+ for(const el of document.querySelectorAll('#form .suggestions'))el.replaceChildren()
  if(!t)$('origin').value=prefs.origin||''
- for(const [id,cols] of [['clients',['client']],['places',['origin','dest']],['purposes',['purpose']]]){
- $(id).replaceChildren(...[...new Set(data.flatMap(r=>cols.map(c=>r[c])).filter(Boolean))].map(v=>new Option(v,v)))
- }
+ $('recent').hidden=!data.length
  if(t){for(const k of fields)$(k).value=t[k];$('round').checked=t.round}
  if(!editing){$('date').value=today();$('start').value=$('finish').value=''}
- calculate();$('editor').showModal()
+ calculate();$('editor').showModal();$('editor').scrollTop=0
 }
 $('add').onclick=()=>openTrip()
 $('form').oninput=calculate
 $('form').onsubmit=e=>{
  e.preventDefault()
- const t={...read(),id:editing||Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")}
+ const t={...read(),id:editing||uid()}
  if(t.mode!=='odo')t.start=t.finish=''
  else t.distance=''
  if(!valid(t)){messageBox('Check the route, business purpose and distance.');return}
- if(commit(editing?data.map(r=>r.id===editing?t:r):[t,...data])){
+ let clients=clientsList,routes=routesList
+ if($('keepClient').checked){
+  if(!t.client)return messageBox('Enter a client name or clear Save client.')
+  const item={id:uid(),client:t.client,dest:t.dest,purpose:t.purpose}
+  if(!validSaved(item,false))return messageBox('Check the client name and destination.')
+  if(!clients.some(c=>c.client.toLowerCase()===t.client.toLowerCase()&&c.dest===t.dest))clients=[item,...clients]
+ }
+ if($('keepRoute').checked){
+  const item={id:uid(),name:(t.client||t.dest).slice(0,120),client:t.client,origin:t.origin,dest:t.dest,purpose:t.purpose,round:t.round,distance:String(cents(miles(t))/100)}
+  if(!validSaved(item,true))return messageBox('Check the route details and total miles.')
+  if(!routes.some(r=>['client','origin','dest','purpose','round','distance'].every(k=>r[k]===item[k])))routes=[item,...routes]
+ }
+ if(commit(editing?data.map(r=>r.id===editing?t:r):[t,...data],clients,routes)){
  if(draft)phone.clearDraft()
  $('editor').close();show(t.date.startsWith(period)?period:t.date.slice(0,7))
  }
@@ -1213,9 +1426,15 @@ function openVault(sealed=null){
 vault.addEventListener('close',()=>{attempt++;pendingBackup=null;vaultForm.reset();vaultStatus('')})
 $('save').onclick=()=>openVault()
 async function restoreTrips(text){
- const ids=new Set(data.map(t=>t.id)),extra=parse(text).filter(t=>!ids.has(t.id))
- if(!extra.length){messageBox('No new trips in this backup.');return}
- if(await messageBox('Add '+extra.length+(extra.length===1?' trip':' trips')+' from this backup?','Restore')&&commit([...data,...extra])){$('back').close();show('')}
+ const book=parse(text)
+ function missing(list,incoming){
+  const ids=new Set(list.map(t=>t.id))
+  return incoming.filter(t=>!ids.has(t.id))
+ }
+ const trips=missing(data,book.trips),clients=missing(clientsList,book.clients),routes=missing(routesList,book.routes)
+ const counts=[[trips,'trip'],[clients,'client'],[routes,'route']].filter(([a])=>a.length).map(([a,n])=>a.length+' '+n+(a.length===1?'':'s'))
+ if(!counts.length){messageBox('No new trips, clients or routes in this backup.');return}
+ if(await messageBox('Add '+counts.join(', ')+' from this backup?','Restore')&&commit([...data,...trips],[...clientsList,...clients],[...routesList,...routes])){$('back').close();show('')}
 }
 vaultForm.onsubmit=async e=>{
  e.preventDefault()
@@ -1229,7 +1448,7 @@ vaultForm.onsubmit=async e=>{
  vaultStatus(sealed?'Unlocking…':'Encrypting…')
  vaultForm.reset()
  try{
-  const result=await transformBackup(pass,sealed,data)
+  const result=await transformBackup(pass,sealed,records())
   if(!vault.open||attempt!==id)return
   if(sealed){
    parse(result)
@@ -1275,7 +1494,7 @@ function gpsState(state,date,meters,hint,seconds=0,age=-1,accuracy=0){
  const action=idle?'Start trip':active?'Stop trip':'Review trip'
  if($('track').textContent!==action)$('track').textContent=action
  $('discard').hidden=state!=='review'
- $('add').hidden=!idle
+ $('quickLog').hidden=!idle
  if(ended&&!document.querySelector('dialog[open]'))review()
 }
 function review(){

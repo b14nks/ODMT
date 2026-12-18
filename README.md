@@ -10,6 +10,12 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
+## Clients and favorite routes in 1.9
+
+Tap **Saved** beside **Log manually**, or open **Settings → Saved clients & routes**. Search either list, tap a row to fill a trip or use the pencil to edit or delete the shortcut. A client can have a usual destination and business purpose. A favorite route can include a client, both endpoints, a purpose, a round-trip flag and optional total miles.
+
+You can also check **Save client** or **Favorite route** while logging a trip. The swap button reverses the endpoints, and **Recent** offers up to 12 previously used purposes. Review the form before saving. A route stores total miles including any return leg. Applying one in GPS review keeps the measured distance. Changes to shortcuts never rewrite past trips. Client details in routes are independent snapshots.
+
 ## Dashboard in 1.8
 
 Choose **Log manually** for a new entry. Tap a route to edit it or the copy icon to repeat it today. In year and all-time views, tap a month to collapse its trips. Search filters the totals and the CSV export.
@@ -70,11 +76,11 @@ ODMT requests no internet or always-on location permission and requires no accou
 
 ### Encrypted backups in ODMT 1.7
 
-Open **Settings** → **Backup & privacy → Create encrypted backup**. Choose a unique passphrase of at least 12 characters and keep it in a password manager. ODMT does not store the password and cannot recover it. Save the resulting **.odmt** file somewhere accessible before uninstalling or clearing data. Backups include saved trips only. Finish and save active trips first.
+Open **Settings** → **Backup & privacy → Create encrypted backup**. Choose a unique passphrase of at least 12 characters and keep it in a password manager. ODMT does not store the password and cannot recover it. Save the resulting **.odmt** file somewhere accessible before uninstalling or clearing data. Backups include saved trips, clients and favorite routes. Use ODMT 1.9 or later to restore files containing shortcuts. Finish and save active trips first.
 
-Use **Restore backup** to open an encrypted file on another device or import an older JSON backup. ODMT asks before adding missing trips and keeps existing entries with matching IDs. The file limit is 16 MiB. A compatible Android WebView with Web Crypto is required for encrypted backups.
+Use **Restore backup** to open an encrypted file on another device or import an older JSON backup. ODMT asks before adding missing trips, clients and routes and keeps existing entries with matching IDs. The file limit is 16 MiB. A compatible Android WebView with Web Crypto is required for encrypted backups.
 
-Version 1 files contain the ASCII prefix ODMT1 followed by a colon and Base64 of the 16-byte random salt, 12-byte random nonce, ciphertext and 16-byte authentication tag. PBKDF2-HMAC-SHA256 derives a 256-bit key from the exact UTF-8 password with 600,000 iterations. AES-256-GCM authenticates the prefix including the colon, salt and nonce as additional data. The plaintext is a UTF-8 JSON array of saved trips.
+Version 1 files contain the ASCII prefix ODMT1 followed by a colon and Base64 of the 16-byte random salt, 12-byte random nonce, ciphertext and 16-byte authentication tag. PBKDF2-HMAC-SHA256 derives a 256-bit key from the exact UTF-8 password with 600,000 iterations. AES-256-GCM authenticates the prefix including the colon, salt and nonce as additional data. The UTF-8 JSON payload is a trip array for trip-only backups, or a version 1 object with trips, clients and routes when shortcuts are present.
 
 **Export CSV** still produces a readable report of the filtered trip list. CSV reports and old JSON backups remain unencrypted. Store them privately. Backup encryption does not change the app's local trip storage.
 
