@@ -10,6 +10,14 @@ Download the signed **ODMT.apk** from [Releases](https://github.com/b14nks/ODMT/
 
 Manual entry and odometer readings work without GPS. For GPS trips, allow precise location while using the app and enable notifications. An active trip runs as a foreground service with an End trip notification. Check the distance against your odometer if the signal drops.
 
+## Dashboard in 1.8
+
+Choose **Log manually** for a new entry. Tap a route to edit it or the copy icon to repeat it today. In year and all-time views, tap a month to collapse its trips. Search filters the totals and the CSV export.
+
+Open the three-dot **Settings** menu for appearance, GPS guidance, app connections, backup and privacy. **Trip preferences** lets you set a starting point and display miles or kilometres. The log stores miles. Trip entry, odometer readings, the widget and CSV reports still use miles.
+
+While tracking, the timer shows elapsed time. GPS accuracy is in metres. If the signal weakens, the timer continues and the app shows how long ago it received the last accepted fix. Review and save the trip after stopping.
+
 ## Follow KRNL landscape in ODMT 1.6
 
 In the ODMT theme menu, enable **Follow KRNL landscape**. In a compatible KRNL build in the same Android profile, open **Settings → App connections → ODMT → Share landscape**. Theme sync and the trip widget can both stay off.
@@ -62,7 +70,7 @@ ODMT requests no internet or always-on location permission and requires no accou
 
 ### Encrypted backups in ODMT 1.7
 
-Open the folder icon → **Backup & privacy → Create encrypted backup**. Choose a unique passphrase of at least 12 characters and keep it in a password manager. ODMT does not store the password and cannot recover it. Save the resulting **.odmt** file somewhere accessible before uninstalling or clearing data. Backups include saved trips only. Finish and save active trips first.
+Open **Settings** → **Backup & privacy → Create encrypted backup**. Choose a unique passphrase of at least 12 characters and keep it in a password manager. ODMT does not store the password and cannot recover it. Save the resulting **.odmt** file somewhere accessible before uninstalling or clearing data. Backups include saved trips only. Finish and save active trips first.
 
 Use **Restore backup** to open an encrypted file on another device or import an older JSON backup. ODMT asks before adding missing trips and keeps existing entries with matching IDs. The file limit is 16 MiB. A compatible Android WebView with Web Crypto is required for encrypted backups.
 

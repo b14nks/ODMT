@@ -14,6 +14,10 @@ public class Drive extends Service implements LocationListener {
     private LocationManager gps;
     private Meter meter;
     private long started, checkpoint;
+    private float lastAccuracy;
+    long elapsedSeconds(){return Math.max(0,SystemClock.elapsedRealtime()-started)/1000;}
+    long fixAge(){return meter==null||meter.last==0?-1:Math.max(0,SystemClock.elapsedRealtime()-meter.last)/1000;}
+    int accuracyMeters(){return Math.round(lastAccuracy);}
     long session;
     private SharedPreferences prefs;
     private final Handler handler=new Handler(Looper.getMainLooper());
@@ -92,7 +96,9 @@ public class Drive extends Service implements LocationListener {
     public void onLocationChanged(Location l){
         long t=l.getElapsedRealtimeNanos()/1000000;
         if(current!=this||t<started||SystemClock.elapsedRealtime()-t>10000)return;
+        long previousFix=meter.last;
         meter.sample(t,l.getLatitude(),l.getLongitude(),l.getAccuracy(),l.hasSpeed()?l.getSpeed():-1);
+        if(meter.last!=previousFix)lastAccuracy=l.getAccuracy();
         if(t-checkpoint>5000){
             prefs.edit().putLong("meters",Math.round(distance())).apply();
             checkpoint=t;

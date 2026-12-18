@@ -127,7 +127,8 @@ public class Home extends TripAccess {
             String state=d!=null?"active":date.isEmpty()?"idle":"review";
             String hint=d!=null?d.status():drive.getBoolean("gap",false)?"GPS incomplete • Verify the distance":"Ready to log";
             double meters=d==null?drive.getLong("meters",0):d.distance();
-            web.evaluateJavascript("gpsState("+JSONObject.quote(state)+","+JSONObject.quote(date)+","+meters+","+JSONObject.quote(hint)+")",null);
+            String timing=d==null?"":","+d.elapsedSeconds()+","+d.fixAge()+","+d.accuracyMeters();
+            web.evaluateJavascript("gpsState("+JSONObject.quote(state)+","+JSONObject.quote(date)+","+meters+","+JSONObject.quote(hint)+timing+")",null);
             if(reviewRequested){
                 reviewRequested=false;
                 web.evaluateJavascript("if(tracking==='review'&&!document.querySelector('dialog[open]'))review()",null);
@@ -194,6 +195,18 @@ public class Home extends TripAccess {
     public final class Bridge {
         @JavascriptInterface public void icons(boolean topDark,boolean bottomDark){
             runOnUiThread(()->{darkTop=topDark;darkBottom=bottomDark;systemIcons();});
+        }
+        @JavascriptInterface public String tripPreferences(){return book.getString("tripPreferences","{}");}
+        @JavascriptInterface public boolean savePreferences(String json){
+            return json.length()<4096&&book.edit().putString("tripPreferences",json).commit();
+        }
+        @JavascriptInterface public void openSystemSettings(boolean notifications){
+            runOnUiThread(()->{
+                Intent intent=notifications
+                    ?new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,getPackageName())
+                    :new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()));
+                try{startActivity(intent);}catch(ActivityNotFoundException e){message("Open ODMT in Android settings.");}
+            });
         }
         @JavascriptInterface public boolean privateRecents(){return book.getBoolean(PRIVATE_RECENTS,false);}
         @JavascriptInterface public boolean recentsOnly(){return Build.VERSION.SDK_INT>=33;}
